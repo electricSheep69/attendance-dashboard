@@ -1572,6 +1572,8 @@
       const wrap = document.querySelector('.wrap');
       if (STATE.view === 'dashboard' && STATE.studentRoll) {
         if (wrap) wrap.classList.add('is-dashboard');
+        document.documentElement.classList.add('is-dash-frame');
+        document.body.classList.add('is-dash-frame');
         let topSlot = document.getElementById('dash-top-slot');
         let bentoRoot = document.getElementById('dash-bento-root');
         if (!topSlot || !bentoRoot) {
@@ -1583,6 +1585,8 @@
       } else {
         if (window.MagicBentoDashboard) window.MagicBentoDashboard.unmount();
         if (wrap) wrap.classList.remove('is-dashboard');
+        document.documentElement.classList.remove('is-dash-frame');
+        document.body.classList.remove('is-dash-frame');
         main.innerHTML = renderLogin();
         wireLogin();
       }

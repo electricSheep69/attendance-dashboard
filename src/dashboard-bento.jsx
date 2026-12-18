@@ -181,9 +181,9 @@ function TrendChart({ across, subjects, threshold }) {
   const months = [...monthSet].sort((a, b) => MONTH_ORDER.indexOf(a) - MONTH_ORDER.indexOf(b));
   if (!months.length) return <div className="chart-empty">No monthly data yet.</div>;
 
-  const W = 680;
+  const W = 780;
   const H = 220;
-  const PAD = { l: 36, r: 18, t: 18, b: 32 };
+  const PAD = { l: 34, r: 16, t: 14, b: 26 };
   const w = W - PAD.l - PAD.r;
   const h = H - PAD.t - PAD.b;
   const cx = i => PAD.l + (months.length === 1 ? w / 2 : (i / (months.length - 1)) * w);
@@ -474,7 +474,7 @@ function DashboardBento({ data, callbacks }) {
   const items = [
     {
       id: 'hero',
-      colSpan: 2,
+      colSpan: 1,
       content: (
         <div className="mb-hero">
           <div className="mb-hero-top">
@@ -487,7 +487,7 @@ function DashboardBento({ data, callbacks }) {
             <span className={`hero-badge is-${cls}`}>{statusLabel(cls)}</span>
           </div>
 
-          <div className={`hero-pct hero-state-${cls}`} style={{ marginTop: 18 }}>
+          <div className={`hero-pct hero-state-${cls}`}>
             <span className="hero-pct-v" style={{ color: `var(--${cls})` }}>
               {combined.pct.toFixed(1)}
               <small>%</small>
@@ -518,12 +518,12 @@ function DashboardBento({ data, callbacks }) {
     },
     {
       id: 'projection',
-      colSpan: 2,
+      colSpan: 1,
       content: <ProjectionBody combined={combined} threshold={threshold} />
     },
     {
       id: 'subjects',
-      colSpan: 2,
+      colSpan: 1,
       rowSpan: 2,
       content: (
         <>
@@ -547,55 +547,65 @@ function DashboardBento({ data, callbacks }) {
     },
     {
       id: 'class-comp',
-      colSpan: 2,
+      colSpan: 1,
       content: (
         <>
           <CardEyebrow icon={UserGroupIcon} label="Compared to your class" />
+      <div className="mb-class-stats">
+        <div className="stat-row">
+          <span className="stat-row-l">Your combined attendance</span>
+          <span className="stat-row-v" style={{ color: `var(--${cls})` }}>
+            {combined.pct.toFixed(1)}%
+          </span>
+        </div>
+        <div className="stat-row">
+          <span className="stat-row-l">Class combined average</span>
+          <span className="stat-row-v">{classAvgCombined.toFixed(1)}%</span>
+        </div>
+        <div className="stat-row">
+          <span className="stat-row-l">Difference</span>
+          <span
+            className="stat-row-v"
+            style={{ color: combined.pct >= classAvgCombined ? 'var(--good)' : 'var(--bad)' }}
+          >
+            {combined.pct >= classAvgCombined ? '+' : ''}
+            {(combined.pct - classAvgCombined).toFixed(1)} pts
+          </span>
+        </div>
+        {classRank ? (
           <div className="stat-row">
-            <span className="stat-row-l">Your combined attendance</span>
-            <span className="stat-row-v" style={{ color: `var(--${cls})` }}>
-              {combined.pct.toFixed(1)}%
+            <span className="stat-row-l" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+              <HugeiconsIcon icon={Award01Icon} size={13} strokeWidth={1.8} />
+              Combined rank
+            </span>
+            <span className="stat-row-v">
+              #{classRank} <small>of {classTotal}</small>
             </span>
           </div>
-          <div className="stat-row">
-            <span className="stat-row-l">Class combined average</span>
-            <span className="stat-row-v">{classAvgCombined.toFixed(1)}%</span>
+        ) : null}
+      </div>
+      {across.some(r => r.record && r.record.marks !== null) && (
+        <div className="mb-marks-section">
+          <div className="mb-marks-label">
+            <HugeiconsIcon icon={Target01Icon} size={12} strokeWidth={1.9} />
+            Attendance marks
           </div>
-          <div className="stat-row">
-            <span className="stat-row-l">Difference</span>
-            <span
-              className="stat-row-v"
-              style={{ color: combined.pct >= classAvgCombined ? 'var(--good)' : 'var(--bad)' }}
-            >
-              {combined.pct >= classAvgCombined ? '+' : ''}
-              {(combined.pct - classAvgCombined).toFixed(1)} pts
-            </span>
+          <div className="mb-marks-grid">
+            {across
+              .filter(r => r.record && r.record.marks !== null)
+              .map(r => (
+                <div key={r.config.id} className="mb-mark-chip">
+                  <span className="mb-mark-dot" style={{ background: r.config.color }} />
+                  <span className="mb-mark-name">{r.config.short}</span>
+                  <span className="mb-mark-val">
+                    {r.record.marks}
+                    <small>/10</small>
+                  </span>
+                </div>
+              ))}
           </div>
-          {classRank ? (
-            <div className="stat-row">
-              <span className="stat-row-l" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                <HugeiconsIcon icon={Award01Icon} size={13} strokeWidth={1.8} />
-                Combined rank
-              </span>
-              <span className="stat-row-v">
-                #{classRank} <small>of {classTotal}</small>
-              </span>
-            </div>
-          ) : null}
-          {across
-            .filter(r => r.record && r.record.marks !== null)
-            .map(r => (
-              <div key={r.config.id} className="stat-row">
-                <span className="stat-row-l" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                  <HugeiconsIcon icon={Target01Icon} size={13} strokeWidth={1.8} />
-                  {r.config.short} · attendance marks
-                </span>
-                <span className="stat-row-v">
-                  {r.record.marks}
-                  <small>/ 10</small>
-                </span>
-              </div>
-            ))}
+        </div>
+      )}
         </>
       )
     }
@@ -604,7 +614,7 @@ function DashboardBento({ data, callbacks }) {
   if (lowSubjects.length > 0) {
     items.push({
       id: 'alert',
-      colSpan: 4,
+      colSpan: 2,
       content: (
         <div className="mb-status-card is-bad" style={{ alignItems: 'center' }}>
           <span className="mb-status-icon" aria-hidden="true" style={{ marginTop: 0 }}>
@@ -629,7 +639,7 @@ function DashboardBento({ data, callbacks }) {
 
   items.push({
     id: 'monthly',
-    colSpan: 4,
+    colSpan: 2,
     content: (
       <>
         <CardEyebrow
@@ -656,11 +666,13 @@ function DashboardBento({ data, callbacks }) {
             </div>
           }
         />
-        {chartView === 'trend' ? (
-          <TrendChart across={across} subjects={subjects} threshold={threshold} />
-        ) : (
-          <HeatMatrix across={across} threshold={threshold} />
-        )}
+        <div className="mb-monthly-body">
+          {chartView === 'trend' ? (
+            <TrendChart across={across} subjects={subjects} threshold={threshold} />
+          ) : (
+            <HeatMatrix across={across} threshold={threshold} />
+          )}
+        </div>
       </>
     )
   });
@@ -668,9 +680,9 @@ function DashboardBento({ data, callbacks }) {
   return (
     <MagicBento
       items={items}
-      columns={4}
-      rowHeight={180}
-      gap={14}
+      columns={3}
+      rowHeight={140}
+      gap={12}
       radius={20}
       theme={theme}
       glowColor={glowColor}
