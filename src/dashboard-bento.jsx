@@ -15,6 +15,7 @@ import {
 } from '@hugeicons/core-free-icons';
 
 import MagicBento from './MagicBento.jsx';
+import CountUp from './CountUp.jsx';
 import './dashboard-bento.css';
 
 const MONTH_ORDER = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -468,8 +469,8 @@ function DashboardBento({ data, callbacks }) {
   } = data;
 
   const isDark = theme === 'dark';
-  const glowColor = isDark ? '168, 85, 247' : '99, 102, 241';
-  const cardSolid = isDark ? '#15141a' : '#fbfbfc';
+  const glowColor = isDark ? '244, 243, 239' : '22, 22, 20';
+  const cardSolid = isDark ? '#151517' : '#fcfbf9';
 
   const items = [
     {
@@ -489,7 +490,7 @@ function DashboardBento({ data, callbacks }) {
 
           <div className={`hero-pct hero-state-${cls}`}>
             <span className="hero-pct-v" style={{ color: `var(--${cls})` }}>
-              {combined.pct.toFixed(1)}
+              <CountUp to={combined.pct} from={0} duration={700} decimals={1} />
               <small>%</small>
             </span>
           </div>
@@ -683,7 +684,7 @@ function DashboardBento({ data, callbacks }) {
       columns={3}
       rowHeight={140}
       gap={12}
-      radius={20}
+      radius={16}
       theme={theme}
       glowColor={glowColor}
       enableBorderGlow={true}
@@ -700,7 +701,7 @@ function DashboardBento({ data, callbacks }) {
 
 function StateCard({ kind, roll, theme }) {
   const isDark = theme === 'dark';
-  const glowColor = isDark ? '168, 85, 247' : '99, 102, 241';
+  const glowColor = isDark ? '244, 243, 239' : '22, 22, 20';
   const content =
     kind === 'loading' ? (
       <span className="pill is-loading">
@@ -723,7 +724,7 @@ function StateCard({ kind, roll, theme }) {
       columns={1}
       rowHeight={140}
       gap={14}
-      radius={20}
+      radius={16}
       theme={theme}
       glowColor={glowColor}
       enableBorderGlow={true}

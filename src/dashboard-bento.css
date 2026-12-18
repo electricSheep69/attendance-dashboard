@@ -377,6 +377,12 @@
     margin-bottom: 6px;
   }
 
+  .wrap.is-dashboard .nav-specular-btn {
+    height: 28px;
+    font-size: 12px !important;
+    padding: 0 11px !important;
+  }
+
   .dash-bento {
     gap: 8px !important;
   }
@@ -745,7 +751,7 @@
   background: var(--mb-well);
   border: 0;
   box-shadow: inset 0 0 0 1px var(--mb-well-edge);
-  border-radius: var(--mb-inner-radius);
+  border-radius: 10px;
   padding: 11px 13px;
   transition: background-color 160ms ease, box-shadow 160ms ease;
 }

@@ -10,83 +10,83 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://docs.google.com" crossorigin />
   <link rel="preload" as="style"
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=optional"
+    href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&family=JetBrains+Mono:wght@400;500;600&display=swap"
     onload="this.rel='stylesheet'" />
   <noscript><link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=optional" /></noscript>
+    href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&family=JetBrains+Mono:wght@400;500;600&display=swap" /></noscript>
   <link rel="stylesheet" href="dot-field.css" />
   <script defer src="dot-field.js"></script>
   <style>
     :root {
-      --bg: #f5f5f8;
+      --bg: #f2f1ec;
       --surface: #ffffff;
-      --surface-2: #efeff4;
-      --mb-ui-surface: linear-gradient(180deg, #ffffff 0%, #f7f7f9 100%);
-      --mb-ui-edge: rgba(24, 24, 27, 0.08);
+      --surface-2: #eae8e1;
+      --mb-ui-surface: linear-gradient(180deg, #ffffff 0%, #faf9f6 100%);
+      --mb-ui-edge: rgba(22, 22, 20, 0.09);
       --mb-ui-highlight: rgba(255, 255, 255, 1);
-      --mb-ui-shadow: 0 24px 48px -30px rgba(24, 24, 27, 0.28), 0 8px 18px -14px rgba(24, 24, 27, 0.16);
-      --border: rgba(24, 24, 27, 0.08);
-      --border-2: rgba(24, 24, 27, 0.14);
-      --fg: #18181b;
-      --fg-mute: rgba(24, 24, 27, 0.62);
-      --fg-dim: rgba(24, 24, 27, 0.42);
-      --accent: #6366f1;
-      --accent-soft: #eef2ff;
-      --good: #16a34a;
-      --good-soft: #dcfce7;
-      --warn: #d97706;
+      --mb-ui-shadow: 0 18px 40px -28px rgba(22, 22, 20, 0.22), 0 4px 14px -10px rgba(22, 22, 20, 0.12);
+      --border: rgba(22, 22, 20, 0.09);
+      --border-2: rgba(22, 22, 20, 0.16);
+      --fg: #161614;
+      --fg-mute: rgba(22, 22, 20, 0.62);
+      --fg-dim: rgba(22, 22, 20, 0.42);
+      --accent: #161614;
+      --accent-soft: rgba(22, 22, 20, 0.065);
+      --good: #059669;
+      --good-soft: #d1fae5;
+      --warn: #b45309;
       --warn-soft: #fef3c7;
       --bad: #dc2626;
       --bad-soft: #fee2e2;
       /* oklch(L C H) — equal L = equal brightness; C maximised per hue */
-      --series-1: oklch(0.62 0.26 25);
-      --series-2: oklch(0.68 0.21 55);
-      --series-3: oklch(0.72 0.17 108);
-      --series-4: oklch(0.62 0.24 150);
-      --series-5: oklch(0.64 0.18 200);
-      --series-6: oklch(0.55 0.25 260);
-      --series-7: oklch(0.62 0.27 302);
-      --series-8: oklch(0.62 0.27 340);
-      --sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
-      --mono: 'IBM Plex Mono', ui-monospace, monospace;
-      --radius: 20px;
-      --msg-good-text: #14532d;
+      --series-1: oklch(0.58 0.22 25);
+      --series-2: oklch(0.64 0.18 58);
+      --series-3: oklch(0.66 0.15 110);
+      --series-4: oklch(0.58 0.20 155);
+      --series-5: oklch(0.58 0.15 205);
+      --series-6: oklch(0.52 0.21 258);
+      --series-7: oklch(0.56 0.20 302);
+      --series-8: oklch(0.56 0.21 342);
+      --sans: 'Roboto Flex', ui-sans-serif, system-ui, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+      --radius: 16px;
+      --msg-good-text: #064e3b;
       --msg-warn-text: #78350f;
       --msg-bad-text:  #7f1d1d;
     }
 
     [data-theme="dark"] {
-      --bg: #0b0a0f;
-      --surface: #15141a;
-      --surface-2: rgba(255, 255, 255, 0.05);
-      --mb-ui-surface: linear-gradient(180deg, #1a1820 0%, #121116 100%);
-      --mb-ui-edge: rgba(255, 255, 255, 0.07);
-      --mb-ui-highlight: rgba(255, 255, 255, 0.06);
-      --mb-ui-shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.85), 0 8px 18px -12px rgba(0, 0, 0, 0.6);
-      --border: rgba(255, 255, 255, 0.08);
-      --border-2: rgba(255, 255, 255, 0.14);
-      --fg: #f4f4f5;
-      --fg-mute: rgba(244, 244, 245, 0.62);
-      --fg-dim: rgba(244, 244, 245, 0.42);
-      --accent: #a855f7;
-      --accent-soft: rgba(168, 85, 247, 0.16);
-      --good: #4ade80;
-      --good-soft: rgba(34, 197, 94, 0.15);
+      --bg: #0e0e10;
+      --surface: #161618;
+      --surface-2: rgba(255, 255, 255, 0.045);
+      --mb-ui-surface: linear-gradient(180deg, #19191b 0%, #121214 100%);
+      --mb-ui-edge: rgba(244, 243, 239, 0.08);
+      --mb-ui-highlight: rgba(255, 255, 255, 0.055);
+      --mb-ui-shadow: 0 20px 44px -26px rgba(0, 0, 0, 0.9), 0 6px 16px -10px rgba(0, 0, 0, 0.65);
+      --border: rgba(244, 243, 239, 0.09);
+      --border-2: rgba(244, 243, 239, 0.16);
+      --fg: #f4f3ef;
+      --fg-mute: rgba(244, 243, 239, 0.60);
+      --fg-dim: rgba(244, 243, 239, 0.40);
+      --accent: #f4f3ef;
+      --accent-soft: rgba(244, 243, 239, 0.10);
+      --good: #34d399;
+      --good-soft: rgba(52, 211, 153, 0.14);
       --warn: #fbbf24;
-      --warn-soft: rgba(245, 158, 11, 0.16);
+      --warn-soft: rgba(251, 191, 36, 0.15);
       --bad: #f87171;
-      --bad-soft: rgba(239, 68, 68, 0.16);
-      --msg-good-text: #bbf7d0;
+      --bad-soft: rgba(248, 113, 113, 0.15);
+      --msg-good-text: #a7f3d0;
       --msg-warn-text: #fde68a;
       --msg-bad-text:  #fecaca;
-      --series-1: oklch(0.75 0.22 25);
-      --series-2: oklch(0.78 0.18 55);
-      --series-3: oklch(0.82 0.15 108);
-      --series-4: oklch(0.76 0.20 150);
-      --series-5: oklch(0.78 0.16 200);
-      --series-6: oklch(0.72 0.21 260);
-      --series-7: oklch(0.75 0.23 302);
-      --series-8: oklch(0.75 0.23 340);
+      --series-1: oklch(0.74 0.19 25);
+      --series-2: oklch(0.78 0.16 58);
+      --series-3: oklch(0.82 0.13 110);
+      --series-4: oklch(0.76 0.17 155);
+      --series-5: oklch(0.78 0.14 205);
+      --series-6: oklch(0.72 0.18 258);
+      --series-7: oklch(0.75 0.17 302);
+      --series-8: oklch(0.74 0.18 342);
     }
 
     * {
@@ -105,6 +105,25 @@
 
     body {
       min-height: 100vh;
+      min-height: 100dvh;
+      position: relative;
+      overflow-x: clip;
+    }
+
+    /* Subtle studio softbox lighting — clean matte neutral, zero AI purple */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 85% 50% at 50% -10%, rgba(255, 255, 255, 0.72), transparent 68%);
+    }
+
+    [data-theme="dark"] body::before {
+      background:
+        radial-gradient(ellipse 85% 48% at 50% -12%, rgba(244, 243, 239, 0.065), transparent 68%);
     }
 
     button {
@@ -125,9 +144,25 @@
     .wrap {
       max-width: 760px;
       margin: 0 auto;
-      padding: 24px 18px 64px;
+      padding: 28px 20px 64px;
       position: relative;
       z-index: 1;
+    }
+
+    .wrap.is-login {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding: 24px 20px 48px;
+    }
+
+    .wrap.is-login #main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-bottom: 6vh;
     }
 
     @media (max-width: 480px) {
@@ -155,13 +190,11 @@
     .brand-mark {
       width: 36px;
       height: 36px;
-      background: var(--fg);
-      border-radius: 7px;
+      background: #ffffff;
+      border-radius: 10px;
       display: grid;
       place-items: center;
-      color: white;
-      font-weight: 700;
-      font-size: 13px;
+      box-shadow: inset 0 0 0 1px var(--mb-ui-edge), 0 6px 16px -8px rgba(0, 0, 0, 0.45);
       overflow: hidden;
       flex-shrink: 0;
     }
@@ -191,19 +224,30 @@
       background: var(--mb-ui-surface);
       border: 0;
       box-shadow: inset 0 0 0 1px var(--mb-ui-edge), inset 0 1px 0 var(--mb-ui-highlight), 0 4px 10px -5px rgba(0, 0, 0, 0.35);
-      border-radius: 9px;
+      border-radius: 10px;
       width: 34px;
       height: 34px;
       display: grid;
       place-items: center;
-      font-size: 15px;
+      color: var(--fg-mute);
       flex-shrink: 0;
       line-height: 1;
-      transition: transform 160ms ease, box-shadow 160ms ease;
+      transition: color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
     }
 
     .theme-btn:hover {
+      color: var(--fg);
       box-shadow: inset 0 0 0 1px var(--border-2), inset 0 1px 0 var(--mb-ui-highlight), 0 6px 14px -6px rgba(0, 0, 0, 0.45);
+    }
+
+    .theme-btn:active {
+      transform: scale(0.95);
+    }
+
+    .theme-btn svg {
+      width: 16px;
+      height: 16px;
+      display: block;
     }
 
     .pill {
@@ -313,11 +357,12 @@
     }
 
     .login-sub {
-      font-size: 15px;
+      font-size: 15.5px;
       color: var(--fg-mute);
       margin: 0 0 28px;
       line-height: 1.55;
-      max-width: 52ch;
+      max-width: 62ch;
+      font-variation-settings: 'opsz' 14;
     }
 
     @media (max-width: 480px) {
@@ -343,12 +388,17 @@
       border: 0;
       box-shadow: inset 0 0 0 1px var(--mb-ui-edge), inset 0 1px 0 var(--mb-ui-highlight), 0 6px 14px -10px rgba(0, 0, 0, 0.35);
       border-radius: 999px;
-      padding: 8px 14px 8px 10px;
+      padding: 7px 10px 7px 11px;
       display: inline-flex;
-      gap: 8px;
+      gap: 7px;
       align-items: center;
       font-size: 12.5px;
       font-weight: 500;
+      transition: box-shadow 160ms ease;
+    }
+
+    .subj-chip:hover {
+      box-shadow: inset 0 0 0 1px var(--border-2), inset 0 1px 0 var(--mb-ui-highlight), 0 8px 18px -12px rgba(0, 0, 0, 0.4);
     }
 
     .subj-chip-dot {
@@ -385,38 +435,58 @@
 
     .lookup-row {
       display: flex;
-      gap: 8px;
+      gap: 10px;
+      align-items: stretch;
       position: relative;
     }
 
     .lookup-input {
       flex: 1;
       background: var(--surface-2);
-      border: 1.5px solid var(--border);
-      border-radius: 9px;
-      padding: 14px 16px;
-      font-size: 16px;
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-size: 15px;
       font-family: var(--mono);
       outline: none;
       min-width: 0;
+      height: 50px;
       appearance: none;
       -webkit-appearance: none;
+      transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
     }
 
     .lookup-input:focus {
-      border-color: var(--accent);
+      border-color: var(--fg-mute);
+      box-shadow: 0 0 0 3px var(--accent-soft);
       background: var(--surface);
+    }
+
+    .lookup-btn-slot {
+      display: flex;
+      flex: none;
+    }
+
+    .lookup-specular-btn {
+      height: 50px;
+      min-width: 118px;
+      padding: 0 24px !important;
+      font-size: 14.5px !important;
+      font-weight: 600 !important;
+      white-space: nowrap;
     }
 
     .lookup-btn {
       background: var(--fg);
       color: var(--bg);
       border: 0;
-      border-radius: 9px;
-      padding: 0 22px;
+      border-radius: 10px;
+      padding: 0 24px;
       font-size: 14px;
-      font-weight: 500;
-      min-height: 48px;
+      font-weight: 600;
+      min-height: 50px;
+      white-space: nowrap;
     }
 
     .lookup-btn:hover {
@@ -434,14 +504,15 @@
       margin-top: 12px;
     }
 
-    @media (max-width: 420px) {
+    @media (max-width: 460px) {
       .lookup-row {
         flex-direction: column;
       }
 
+      .lookup-btn-slot,
+      .lookup-specular-btn,
       .lookup-btn {
         width: 100%;
-        padding: 14px;
       }
     }
 
@@ -529,9 +600,27 @@
     }
 
     .top-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
       font-size: 11.5px;
       color: var(--fg-dim);
       font-family: var(--mono);
+    }
+
+    .nav-btn-slot {
+      display: inline-flex;
+      flex: none;
+    }
+
+    .nav-specular-btn {
+      height: 32px;
+      padding: 0 13px !important;
+      font-size: 12.5px !important;
+      font-weight: 500 !important;
+      font-family: var(--sans) !important;
+      white-space: nowrap;
+      gap: 6px !important;
     }
 
     .top-meta button {
@@ -605,11 +694,12 @@
 
     .hero-pct-v {
       font-size: 64px;
-      font-weight: 600;
-      letter-spacing: -.03em;
+      font-weight: 680;
+      letter-spacing: -.035em;
       line-height: .95;
       font-variant-numeric: tabular-nums;
       font-feature-settings: "tnum";
+      font-variation-settings: 'opsz' 72;
     }
 
     .hero-pct-v small {
@@ -1259,17 +1349,19 @@
       <div class="brand-mark"><img src="assets/mba-ba-logo.png" alt="MBA-BA" width="36" height="36" fetchpriority="high"/></div>
       <div class="brand-name">Attendance Dashboard</div>
       <div class="brand-sub">DSE · MBA · Sem II</div>
-      <button class="theme-btn" id="theme-toggle" onclick="toggleTheme()" title="Toggle light / dark mode" aria-label="Toggle theme">🌙</button>
+      <button class="theme-btn" id="theme-toggle" onclick="toggleTheme()" title="Toggle light / dark mode" aria-label="Toggle theme"></button>
     </div>
     <main id="main"></main>
   </div>
 
   <script>
     const LS_THEME = 'att.theme';
+    const ICON_SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>';
+    const ICON_MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.3A8.2 8.2 0 1 1 9.7 3.8a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>';
     function applyTheme(dark) {
       document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
       const btn = document.getElementById('theme-toggle');
-      if (btn) btn.textContent = dark ? '☀️' : '🌙';
+      if (btn) btn.innerHTML = dark ? ICON_SUN : ICON_MOON;
     }
     function currentTheme() {
       return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
@@ -1601,7 +1693,11 @@
       const wrap = document.querySelector('.wrap');
       if (STATE.view === 'dashboard' && STATE.studentRoll) {
         if (window.TechTextTitle) window.TechTextTitle.unmount();
-        if (wrap) wrap.classList.add('is-dashboard');
+        if (window.SpecularButtonUI) window.SpecularButtonUI.unmountLookup();
+        if (wrap) {
+          wrap.classList.add('is-dashboard');
+          wrap.classList.remove('is-login');
+        }
         document.documentElement.classList.add('is-dash-frame');
         document.body.classList.add('is-dash-frame');
         let topSlot = document.getElementById('dash-top-slot');
@@ -1614,7 +1710,11 @@
         renderDashboardBento(STATE.studentRoll, topSlot, bentoRoot);
       } else {
         if (window.MagicBentoDashboard) window.MagicBentoDashboard.unmount();
-        if (wrap) wrap.classList.remove('is-dashboard');
+        if (window.SpecularButtonUI) window.SpecularButtonUI.unmountTopBar();
+        if (wrap) {
+          wrap.classList.remove('is-dashboard');
+          wrap.classList.add('is-login');
+        }
         document.documentElement.classList.remove('is-dash-frame');
         document.body.classList.remove('is-dash-frame');
         if (!document.getElementById('login-tech-title')) {
@@ -1628,7 +1728,54 @@
         }
         if (window.TechTextTitle) {
           window.TechTextTitle.mount(document.getElementById('login-tech-title'), 'Check your attendance');
+          window.TechTextTitle.mountSub(
+            document.getElementById('login-sub-proximity'),
+            `One screen, all subjects. Enter your roll number to see overall and per-subject standing, monthly trends, and what it takes to stay above ${THRESHOLD}%.`
+          );
         }
+        syncLookupButton();
+      }
+    }
+
+    function syncLookupButton() {
+      const slot = document.getElementById('lookup-btn-slot');
+      if (!slot) return;
+      const disabled = !STATE.query.trim();
+      if (window.SpecularButtonUI) {
+        window.SpecularButtonUI.mountLookup(slot, {
+          disabled,
+          onClick: attemptLookup,
+        });
+      } else {
+        const btn = document.getElementById('lookup-go');
+        if (btn) {
+          if (disabled) btn.setAttribute('disabled', 'disabled');
+          else btn.removeAttribute('disabled');
+        }
+      }
+    }
+
+    function ensureTopBar(topSlot, latestFetch) {
+      let updatedEl = document.getElementById('dash-updated-at');
+      if (!updatedEl) {
+        topSlot.innerHTML = `<div class="top-row">
+          <span class="nav-btn-slot" id="nav-back-slot"></span>
+          <span class="top-meta">
+            <span id="dash-updated-at">Updated ${fmtAgo(latestFetch)}</span>
+            <span class="nav-btn-slot" id="nav-refresh-slot"></span>
+          </span>
+        </div>`;
+      } else {
+        updatedEl.textContent = `Updated ${fmtAgo(latestFetch)}`;
+      }
+      const backSlot = document.getElementById('nav-back-slot');
+      const refreshSlot = document.getElementById('nav-refresh-slot');
+      if (window.SpecularButtonUI) {
+        if (backSlot) window.SpecularButtonUI.mountBack(backSlot, { onClick: window.goLogin });
+        if (refreshSlot) window.SpecularButtonUI.mountRefresh(refreshSlot, { onClick: window.refreshAll });
+      } else {
+        if (backSlot && !backSlot.firstChild) backSlot.innerHTML = `<button class="back-btn" onclick="goLogin()">← Back</button>`;
+        if (refreshSlot && !refreshSlot.firstChild) refreshSlot.innerHTML = `<button class="back-btn" onclick="refreshAll()" style="text-decoration:underline;padding:0;">Refresh</button>`;
       }
     }
 
@@ -1641,7 +1788,7 @@
             r.subj.fetchedAt && (!acc || r.subj.fetchedAt > acc) ? r.subj.fetchedAt : acc, null)
         : null;
 
-      topSlot.innerHTML = topRowHtml(latestFetch);
+      ensureTopBar(topSlot, latestFetch);
 
       if (!window.MagicBentoDashboard) {
         bentoRoot.innerHTML = `<div class="card" style="text-align:center;padding:36px 22px;"><span class="pill is-loading"><i></i>Loading dashboard…</span></div>`;
@@ -1696,7 +1843,8 @@
       return SUBJECTS.map(s => {
         const data = STATE.subjects[s.id];
         const cls = data.loadStatus === 'loading' ? 'is-loading' : data.loadStatus === 'err' ? 'is-err' : 'is-ok';
-        const label = data.loadStatus === 'loading' ? 'Loading…' : data.loadStatus === 'err' ? 'Failed' : `${data.students.length} students`;
+        const count = data.students.length;
+        const label = data.loadStatus === 'loading' ? 'Loading…' : data.loadStatus === 'err' ? 'Failed' : `${count} student${count === 1 ? '' : 's'}`;
         return `<span class="subj-chip">
           <span class="subj-chip-dot" style="background:${s.color};"></span>
           ${escapeHtml(s.short)}
@@ -1718,7 +1866,7 @@
       <span class="sr-only">Check your attendance</span>
       <span id="login-tech-title" class="login-title-tech">Check your attendance</span>
     </h1>
-    <p class="login-sub">One screen, all subjects. Enter your roll number to see overall and per-subject standing, monthly trends, and what it takes to stay above <b>${THRESHOLD}%</b>.</p>
+    <p class="login-sub" id="login-sub-proximity">One screen, all subjects. Enter your roll number to see overall and per-subject standing, monthly trends, and what it takes to stay above <b>${THRESHOLD}%</b>.</p>
 
     <div class="subj-strip" id="login-subj-strip">${renderSubjStrip()}</div>
 
@@ -1728,7 +1876,9 @@
         <input id="roll-input" class="lookup-input" autocomplete="off" spellcheck="false"
                placeholder="e.g. 25COMM1141 or just 1141"
                value="${escapeHtml(STATE.query)}"/>
-        <button class="lookup-btn" id="lookup-go" ${STATE.query.trim() ? '' : 'disabled'}>View →</button>
+        <span class="lookup-btn-slot" id="lookup-btn-slot">
+          <button class="lookup-btn" id="lookup-go" ${STATE.query.trim() ? '' : 'disabled'}>View →</button>
+        </span>
       </div>
       ${STATE.error_login ? `<div class="lookup-err">${escapeHtml(STATE.error_login)}</div>` : ''}
     </div>
@@ -1780,11 +1930,7 @@
       const row = document.querySelector('.lookup-row');
       if (!row) return;
 
-      const btn = document.getElementById('lookup-go');
-      if (btn) {
-        if (STATE.query.trim()) btn.removeAttribute('disabled');
-        else btn.setAttribute('disabled', 'disabled');
-      }
+      syncLookupButton();
 
       const existing = document.getElementById('suggest');
       if (existing) existing.remove();
@@ -1840,13 +1986,6 @@
       history.pushState({ roll }, '', '?roll=' + encodeURIComponent(roll));
       window.scrollTo({ top: 0, behavior: 'instant' });
       render();
-    }
-
-    function topRowHtml(latestFetch) {
-      return `<div class="top-row">
-    <button class="back-btn" onclick="goLogin()">← Back</button>
-    <span class="top-meta">Updated ${fmtAgo(latestFetch)}<button onclick="refreshAll()">Refresh</button></span>
-  </div>`;
     }
 
     function computeOverallRanks(subjects, subjectStates) {
