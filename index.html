@@ -264,6 +264,46 @@
       }
     }
 
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .login-title-wrap {
+      margin: 0 0 6px;
+      position: relative;
+      overflow: visible;
+    }
+
+    .login-title-tech {
+      display: block;
+      width: 106%;
+      margin-left: -5%;
+      height: 108px;
+      color: var(--fg);
+      font-size: 36px;
+      line-height: 108px;
+      font-weight: 600;
+      letter-spacing: -.025em;
+    }
+
+    @media (max-width: 640px) {
+      .login-title-tech {
+        width: 100%;
+        margin-left: 0;
+        height: 82px;
+        font-size: 28px;
+        line-height: 82px;
+      }
+    }
+
     .login-title {
       font-size: 36px;
       line-height: 1.05;
@@ -1560,6 +1600,7 @@
       const main = document.getElementById('main');
       const wrap = document.querySelector('.wrap');
       if (STATE.view === 'dashboard' && STATE.studentRoll) {
+        if (window.TechTextTitle) window.TechTextTitle.unmount();
         if (wrap) wrap.classList.add('is-dashboard');
         document.documentElement.classList.add('is-dash-frame');
         document.body.classList.add('is-dash-frame');
@@ -1576,8 +1617,18 @@
         if (wrap) wrap.classList.remove('is-dashboard');
         document.documentElement.classList.remove('is-dash-frame');
         document.body.classList.remove('is-dash-frame');
-        main.innerHTML = renderLogin();
-        wireLogin();
+        if (!document.getElementById('login-tech-title')) {
+          main.innerHTML = renderLogin();
+          wireLogin();
+        } else {
+          const strip = document.getElementById('login-subj-strip');
+          if (strip) strip.innerHTML = renderSubjStrip();
+          const hint = document.getElementById('login-hint');
+          if (hint) hint.innerHTML = renderLoginHint();
+        }
+        if (window.TechTextTitle) {
+          window.TechTextTitle.mount(document.getElementById('login-tech-title'), 'Check your attendance');
+        }
       }
     }
 
@@ -1641,14 +1692,8 @@
       );
     }
 
-    function renderLogin() {
-      const totalLectures = SUBJECTS.reduce((a, s) => a + (STATE.subjects[s.id].deliveredTotal || 0), 0);
-      return `
-    <h1 class="login-title">Check your attendance</h1>
-    <p class="login-sub">One screen, all subjects. Enter your roll number to see overall and per-subject standing, monthly trends, and what it takes to stay above <b>${THRESHOLD}%</b>.</p>
-
-    <div class="subj-strip">
-      ${SUBJECTS.map(s => {
+    function renderSubjStrip() {
+      return SUBJECTS.map(s => {
         const data = STATE.subjects[s.id];
         const cls = data.loadStatus === 'loading' ? 'is-loading' : data.loadStatus === 'err' ? 'is-err' : 'is-ok';
         const label = data.loadStatus === 'loading' ? 'Loading…' : data.loadStatus === 'err' ? 'Failed' : `${data.students.length} students`;
@@ -1658,8 +1703,24 @@
           <span class="subj-chip-code">${escapeHtml(s.code)}</span>
           <span class="pill ${cls}" style="padding:1px 7px;font-size:10.5px;"><i></i>${label}</span>
         </span>`;
-      }).join('')}
-    </div>
+      }).join('');
+    }
+
+    function renderLoginHint() {
+      const totalLectures = SUBJECTS.reduce((a, s) => a + (STATE.subjects[s.id].deliveredTotal || 0), 0);
+      return `Type your full roll like <code>25COMM1141</code>, or just the digits like <code>1141</code>, or part of your name.<br>
+      Loaded data across <b>${SUBJECTS.length}</b> subjects · <b>${totalLectures}</b> lectures held in total.`;
+    }
+
+    function renderLogin() {
+      return `
+    <h1 class="login-title-wrap">
+      <span class="sr-only">Check your attendance</span>
+      <span id="login-tech-title" class="login-title-tech">Check your attendance</span>
+    </h1>
+    <p class="login-sub">One screen, all subjects. Enter your roll number to see overall and per-subject standing, monthly trends, and what it takes to stay above <b>${THRESHOLD}%</b>.</p>
+
+    <div class="subj-strip" id="login-subj-strip">${renderSubjStrip()}</div>
 
     <div class="lookup">
       <label class="lookup-lbl" for="roll-input">Your roll number</label>
@@ -1672,10 +1733,7 @@
       ${STATE.error_login ? `<div class="lookup-err">${escapeHtml(STATE.error_login)}</div>` : ''}
     </div>
 
-    <div class="login-hint">
-      Type your full roll like <code>25COMM1141</code>, or just the digits like <code>1141</code>, or part of your name.<br>
-      Loaded data across <b>${SUBJECTS.length}</b> subjects · <b>${totalLectures}</b> lectures held in total.
-    </div>`;
+    <div class="login-hint" id="login-hint">${renderLoginHint()}</div>`;
     }
 
     function wireLogin() {
@@ -1834,9 +1892,9 @@
     window.setChartView = function (v) { STATE.chartView = v; render(); };
 window.fetchSubject = fetchSubject;
 
-    // Flush dashboard render as soon as the deferred MagicBento bundle is ready
+    // Flush React mounts as soon as the deferred bundle is ready
     window.addEventListener('magic-bento-ready', () => {
-      if (STATE.view === 'dashboard' && STATE.studentRoll) _doRender();
+      _doRender();
     });
 
     // Boot: render from cache immediately (synchronous), then refresh stale subjects in background
