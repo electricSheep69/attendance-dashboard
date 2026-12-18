@@ -18,15 +18,19 @@
   <script defer src="dot-field.js"></script>
   <style>
     :root {
-      --bg: #fafaf9;
+      --bg: #f5f5f8;
       --surface: #ffffff;
-      --surface-2: #f5f5f4;
-      --border: #e7e5e4;
-      --border-2: #d6d3d1;
-      --fg: #1c1917;
-      --fg-mute: #57534e;
-      --fg-dim: #a8a29e;
-      --accent: #4f46e5;
+      --surface-2: #efeff4;
+      --mb-ui-surface: linear-gradient(180deg, #ffffff 0%, #f7f7f9 100%);
+      --mb-ui-edge: rgba(24, 24, 27, 0.08);
+      --mb-ui-highlight: rgba(255, 255, 255, 1);
+      --mb-ui-shadow: 0 24px 48px -30px rgba(24, 24, 27, 0.28), 0 8px 18px -14px rgba(24, 24, 27, 0.16);
+      --border: rgba(24, 24, 27, 0.08);
+      --border-2: rgba(24, 24, 27, 0.14);
+      --fg: #18181b;
+      --fg-mute: rgba(24, 24, 27, 0.62);
+      --fg-dim: rgba(24, 24, 27, 0.42);
+      --accent: #6366f1;
       --accent-soft: #eef2ff;
       --good: #16a34a;
       --good-soft: #dcfce7;
@@ -45,29 +49,33 @@
       --series-8: oklch(0.62 0.27 340);
       --sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
       --mono: 'IBM Plex Mono', ui-monospace, monospace;
-      --radius: 12px;
+      --radius: 20px;
       --msg-good-text: #14532d;
       --msg-warn-text: #78350f;
       --msg-bad-text:  #7f1d1d;
     }
 
     [data-theme="dark"] {
-      --bg: #0c0a09;
-      --surface: #1c1917;
-      --surface-2: #292524;
-      --border: #3c3835;
-      --border-2: #44403c;
-      --fg: #fafaf9;
-      --fg-mute: #a8a29e;
-      --fg-dim: #78716c;
-      --accent: #818cf8;
-      --accent-soft: #1e1b4b;
+      --bg: #0b0a0f;
+      --surface: #15141a;
+      --surface-2: rgba(255, 255, 255, 0.05);
+      --mb-ui-surface: linear-gradient(180deg, #1a1820 0%, #121116 100%);
+      --mb-ui-edge: rgba(255, 255, 255, 0.07);
+      --mb-ui-highlight: rgba(255, 255, 255, 0.06);
+      --mb-ui-shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.85), 0 8px 18px -12px rgba(0, 0, 0, 0.6);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-2: rgba(255, 255, 255, 0.14);
+      --fg: #f4f4f5;
+      --fg-mute: rgba(244, 244, 245, 0.62);
+      --fg-dim: rgba(244, 244, 245, 0.42);
+      --accent: #a855f7;
+      --accent-soft: rgba(168, 85, 247, 0.16);
       --good: #4ade80;
-      --good-soft: #052e16;
+      --good-soft: rgba(34, 197, 94, 0.15);
       --warn: #fbbf24;
-      --warn-soft: #451a03;
+      --warn-soft: rgba(245, 158, 11, 0.16);
       --bad: #f87171;
-      --bad-soft: #450a0a;
+      --bad-soft: rgba(239, 68, 68, 0.16);
       --msg-good-text: #bbf7d0;
       --msg-warn-text: #fde68a;
       --msg-bad-text:  #fecaca;
@@ -190,20 +198,22 @@
     }
 
     .theme-btn {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      width: 32px;
-      height: 32px;
+      background: var(--mb-ui-surface);
+      border: 0;
+      box-shadow: inset 0 0 0 1px var(--mb-ui-edge), inset 0 1px 0 var(--mb-ui-highlight), 0 4px 10px -5px rgba(0, 0, 0, 0.35);
+      border-radius: 9px;
+      width: 34px;
+      height: 34px;
       display: grid;
       place-items: center;
       font-size: 15px;
       flex-shrink: 0;
       line-height: 1;
+      transition: transform 160ms ease, box-shadow 160ms ease;
     }
 
     .theme-btn:hover {
-      background: var(--border);
+      box-shadow: inset 0 0 0 1px var(--border-2), inset 0 1px 0 var(--mb-ui-highlight), 0 6px 14px -6px rgba(0, 0, 0, 0.45);
     }
 
     .pill {
@@ -299,8 +309,9 @@
     }
 
     .subj-chip {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: var(--mb-ui-surface);
+      border: 0;
+      box-shadow: inset 0 0 0 1px var(--mb-ui-edge), inset 0 1px 0 var(--mb-ui-highlight), 0 6px 14px -10px rgba(0, 0, 0, 0.35);
       border-radius: 999px;
       padding: 8px 14px 8px 10px;
       display: inline-flex;
@@ -324,10 +335,11 @@
     }
 
     .lookup {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: var(--mb-ui-surface);
+      border: 0;
+      box-shadow: var(--mb-ui-shadow), inset 0 0 0 1px var(--mb-ui-edge), inset 0 1px 0 var(--mb-ui-highlight);
       border-radius: var(--radius);
-      padding: 22px;
+      padding: 24px;
       margin-bottom: 14px;
     }
 
@@ -410,8 +422,8 @@
       right: 0;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 9px;
-      box-shadow: 0 12px 30px -10px rgba(0, 0, 0, .15);
+      border-radius: 12px;
+      box-shadow: var(--mb-ui-shadow);
       z-index: 10;
       max-height: 320px;
       overflow-y: auto;
@@ -1230,11 +1242,15 @@
       const btn = document.getElementById('theme-toggle');
       if (btn) btn.textContent = dark ? '☀️' : '🌙';
     }
+    function currentTheme() {
+      return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    }
     function toggleTheme() {
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
       const next = !isDark;
       try { localStorage.setItem(LS_THEME, next ? 'dark' : 'light'); } catch { }
       applyTheme(next);
+      if (typeof STATE !== 'undefined' && STATE.view === 'dashboard') render();
     }
     // Init: respect saved preference, then system preference, default light
     (function () {
@@ -1492,9 +1508,6 @@
       if (s < 3600) return Math.round(s / 60) + 'm ago';
       return Math.round(s / 3600) + 'h ago';
     }
-    function statusLabel(cls) {
-      return cls === 'good' ? 'On track' : cls === 'warn' ? 'Watch list' : 'Below threshold';
-    }
 
     let _studentIndex = null;
     let _ranksCache = null;
@@ -1549,76 +1562,6 @@
       return { present, total, pct: total ? (present / total) * 100 : 0 };
     }
 
-    function projectionMsg(present, total) {
-      const pct = total ? (present / total) * 100 : 0;
-      const cls = classify(pct);
-      if (cls === 'good') {
-        const x = Math.floor(present / 0.75 - total);
-        return { cls: 'good', html: `Combined attendance is <b>${pct.toFixed(1)}%</b>. Across all subjects, you can miss up to <b>${Math.max(0, x)}</b> more lecture${x === 1 ? '' : 's'} and stay above ${THRESHOLD}%.` };
-      }
-      if (cls === 'warn') {
-        const x = Math.floor(present / 0.75 - total);
-        return { cls: 'warn', html: `Combined attendance is <b>${pct.toFixed(1)}%</b> — just above the line. Margin: <b>${Math.max(0, x)}</b> lecture${x === 1 ? '' : 's'} across all subjects.` };
-      }
-      const x = Math.ceil((0.75 * total - present) / 0.25);
-      return { cls: 'bad', html: `Combined attendance is <b>${pct.toFixed(1)}%</b> — <b>below</b> the ${THRESHOLD}% line. You'd need to attend the next <b>${Math.max(1, x)}</b> lectures in a row to clear it.` };
-    }
-
-    function renderTrend(across) {
-      const monthSet = new Set();
-      for (const r of across) for (const m of (r.subj.monthly || [])) monthSet.add(m.month);
-      const months = [...monthSet].sort((a, b) => MONTH_ORDER.indexOf(a) - MONTH_ORDER.indexOf(b));
-      if (!months.length) return '<div class="chart-empty">No monthly data yet.</div>';
-
-      const W = 680, H = 220;
-      const PAD = { l: 36, r: 18, t: 18, b: 32 };
-      const w = W - PAD.l - PAD.r;
-      const h = H - PAD.t - PAD.b;
-      const cx = (i) => PAD.l + (months.length === 1 ? w / 2 : (i / (months.length - 1)) * w);
-      const cy = (pct) => PAD.t + (1 - pct / 100) * h;
-
-      const seriesSvg = across.filter(r => r.record).map(r => {
-        const pts = months.map((m, i) => {
-          const mm = r.record.byMonth.find(x => x.month === m);
-          if (!mm || mm.total === 0) return null;
-          return { i, m, pct: mm.pct, present: mm.present, total: mm.total };
-        });
-        const valid = pts.filter(Boolean);
-        if (!valid.length) return '';
-        const d = valid.map((p, idx) => (idx === 0 ? 'M' : 'L') + cx(p.i) + ',' + cy(p.pct)).join(' ');
-        const dots = valid.map(p =>
-          `<circle cx="${cx(p.i)}" cy="${cy(p.pct)}" r="4" fill="${r.config.color}" stroke="var(--surface)" stroke-width="2.5">` +
-          `<title>${r.config.short} · ${p.m} · ${p.pct.toFixed(0)}% (${p.present}/${p.total})</title></circle>`
-        ).join('');
-        return `<g data-series="${r.config.id}">` +
-          `<path d="${d}" fill="none" stroke="var(--surface)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>` +
-          `<path d="${d}" fill="none" stroke="${r.config.color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>` +
-          `${dots}</g>`;
-      }).join('');
-
-      const yTicks = [0, 25, 50, 75, 100];
-      const grid = yTicks.map(t => `
-    <line x1="${PAD.l}" y1="${cy(t)}" x2="${W - PAD.r}" y2="${cy(t)}"
-      stroke="var(--border)" stroke-width="${t === 0 ? 1 : 0.5}"
-      ${t === THRESHOLD ? 'stroke-dasharray="3 3" stroke="var(--fg-mute)" stroke-width="1"' : ''}/>
-    <text x="${PAD.l - 8}" y="${cy(t) + 3}" text-anchor="end" font-size="10"
-      fill="var(--fg-dim)" font-family="var(--mono)">${t}</text>
-  `).join('');
-
-      const xLabels = months.map((m, i) =>
-        `<text x="${cx(i)}" y="${H - 10}" text-anchor="middle" font-size="11"
-      fill="var(--fg-mute)" font-family="var(--mono)" font-weight="500">${m}</text>`
-      ).join('');
-
-      const thrLabel = `<text x="${W - PAD.r - 4}" y="${cy(THRESHOLD) - 4}" text-anchor="end"
-    font-size="10" fill="var(--fg-mute)" font-family="var(--mono)">${THRESHOLD}% threshold</text>`;
-
-      return `<svg class="chart-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet"
-    role="img" aria-label="Attendance trend by month, per subject">
-    ${grid}${seriesSvg}${xLabels}${thrLabel}
-  </svg>`;
-    }
-
     let _raf = 0;
     function render() {
       if (_raf) return;
@@ -1629,13 +1572,80 @@
       const wrap = document.querySelector('.wrap');
       if (STATE.view === 'dashboard' && STATE.studentRoll) {
         if (wrap) wrap.classList.add('is-dashboard');
-        main.innerHTML = renderDashboard(STATE.studentRoll);
-        wireChart();
+        let topSlot = document.getElementById('dash-top-slot');
+        let bentoRoot = document.getElementById('dash-bento-root');
+        if (!topSlot || !bentoRoot) {
+          main.innerHTML = '<div id="dash-top-slot"></div><div id="dash-bento-root"></div>';
+          topSlot = document.getElementById('dash-top-slot');
+          bentoRoot = document.getElementById('dash-bento-root');
+        }
+        renderDashboardBento(STATE.studentRoll, topSlot, bentoRoot);
       } else {
+        if (window.MagicBentoDashboard) window.MagicBentoDashboard.unmount();
         if (wrap) wrap.classList.remove('is-dashboard');
         main.innerHTML = renderLogin();
         wireLogin();
       }
+    }
+
+    function renderDashboardBento(roll, topSlot, bentoRoot) {
+      const across = studentAcrossSubjects(roll);
+      const anyRecord = across.find(r => r.record);
+      const theme = currentTheme();
+      const latestFetch = anyRecord
+        ? across.reduce((acc, r) =>
+            r.subj.fetchedAt && (!acc || r.subj.fetchedAt > acc) ? r.subj.fetchedAt : acc, null)
+        : null;
+
+      topSlot.innerHTML = topRowHtml(latestFetch);
+
+      if (!window.MagicBentoDashboard) {
+        bentoRoot.innerHTML = `<div class="card" style="text-align:center;padding:36px 22px;"><span class="pill is-loading"><i></i>Loading dashboard…</span></div>`;
+        return;
+      }
+
+      if (!anyRecord) {
+        const stillLoading = across.some(r => r.loadStatus === 'loading' || r.loadStatus === 'idle');
+        window.MagicBentoDashboard.mountState(bentoRoot, stillLoading ? 'loading' : 'empty', roll, theme);
+        return;
+      }
+
+      const name = anyRecord.record.name;
+      const combined = combinedSummary(across);
+      const cls = classify(combined.pct);
+      const lowSubjects = across.filter(r => r.record && r.record.pct < THRESHOLD);
+
+      if (!_ranksCache) _ranksCache = computeOverallRanks(SUBJECTS, STATE.subjects);
+      const _allRanks = _ranksCache;
+      const sortedCombined = _allRanks.find(x => x.roll === roll);
+      const classRank = sortedCombined ? sortedCombined.rank : null;
+      const classTotal = sortedCombined ? sortedCombined.total : null;
+      const classAvgCombined = _allRanks.length ? _allRanks.reduce((a, r) => a + r.pct, 0) / _allRanks.length : 0;
+      const enrolledCount = across.filter(r => r.record).length;
+
+      window.MagicBentoDashboard.mount(
+        bentoRoot,
+        {
+          roll,
+          name,
+          across,
+          subjects: SUBJECTS,
+          combined,
+          cls,
+          classRank,
+          classTotal,
+          classAvgCombined,
+          enrolledCount,
+          lowSubjects,
+          chartView: STATE.chartView,
+          theme,
+          threshold: THRESHOLD,
+        },
+        {
+          onRetry: id => fetchSubject(id),
+          onSetChartView: v => window.setChartView(v),
+        }
+      );
     }
 
     function renderLogin() {
@@ -1760,35 +1770,6 @@
       }
     }
 
-    function wireChart() {
-      const svg = document.querySelector('.chart-svg');
-      const legend = document.querySelector('.chart-legend');
-      if (!svg || !legend) return;
-      function focus(id) {
-        svg.classList.add('has-focus');
-        legend.classList.add('has-focus');
-        svg.querySelectorAll('g[data-series]').forEach(g =>
-          g.classList.toggle('is-focus', g.dataset.series === id));
-        legend.querySelectorAll('[data-series]').forEach(el =>
-          el.classList.toggle('is-focus', el.dataset.series === id));
-      }
-      function blur() {
-        svg.classList.remove('has-focus');
-        legend.classList.remove('has-focus');
-        svg.querySelectorAll('g[data-series]').forEach(g => g.classList.remove('is-focus'));
-        legend.querySelectorAll('[data-series]').forEach(el => el.classList.remove('is-focus'));
-      }
-      svg.querySelectorAll('g[data-series]').forEach(g => {
-        g.style.cursor = 'pointer';
-        g.addEventListener('mouseenter', () => focus(g.dataset.series));
-        g.addEventListener('mouseleave', blur);
-      });
-      legend.querySelectorAll('[data-series]').forEach(el => {
-        el.addEventListener('mouseenter', () => focus(el.dataset.series));
-        el.addEventListener('mouseleave', blur);
-      });
-    }
-
     function attemptLookup() {
       const s = findStudent(STATE.query);
       if (s) {
@@ -1810,294 +1791,11 @@
       render();
     }
 
-    function renderDashboard(roll) {
-      const across = studentAcrossSubjects(roll);
-      const anyRecord = across.find(r => r.record);
-
-      if (!anyRecord) {
-        const stillLoading = across.some(r => r.loadStatus === 'loading' || r.loadStatus === 'idle');
-        if (stillLoading) {
-          return `${topRowHtml(null)}
-        <div class="card" style="text-align:center;padding:36px 22px;">
-          <span class="pill is-loading"><i></i>Loading attendance for ${escapeHtml(roll)}…</span>
-        </div>`;
-        }
-        return `${topRowHtml(null)}
-      <div class="err-card">
-        <h2>No record for ${escapeHtml(roll)}</h2>
-        <p>This roll number isn't on the roster for any tracked subject. Double-check it, or go back and try again.</p>
-      </div>`;
-      }
-
-      const name = anyRecord.record.name;
-      const combined = combinedSummary(across);
-      const cls = classify(combined.pct);
-      const msg = projectionMsg(combined.present, combined.total);
-      const latestFetch = across.reduce((acc, r) =>
-        r.subj.fetchedAt && (!acc || r.subj.fetchedAt > acc) ? r.subj.fetchedAt : acc, null);
-      const lowSubjects = across.filter(r => r.record && r.record.pct < THRESHOLD);
-
-      if (!_ranksCache) _ranksCache = computeOverallRanks(SUBJECTS, STATE.subjects);
-      const _allRanks = _ranksCache;
-      const sortedCombined = _allRanks.find(x => x.roll === roll);
-      const classRank = sortedCombined ? sortedCombined.rank : null;
-      const classTotal = sortedCombined ? sortedCombined.total : null;
-      const classAvgCombined = _allRanks.length ? _allRanks.reduce((a, r) => a + r.pct, 0) / _allRanks.length : 0;
-      const enrolledCount = across.filter(r => r.record).length;
-
-      return `
-    ${topRowHtml(latestFetch)}
-
-    <div class="dash-layout">
-
-      <div class="dash-hero">
-        <div class="hero is-${cls}">
-          <div class="hero-name">${escapeHtml(name)}</div>
-          <div class="hero-roll">${escapeHtml(roll)} · Across ${enrolledCount} subject${enrolledCount === 1 ? '' : 's'}</div>
-          <div class="hero-pct">
-            <span class="hero-pct-v">${combined.pct.toFixed(1)}<small>%</small></span>
-            <span class="hero-badge is-${cls}">${statusLabel(cls)}</span>
-          </div>
-          <div class="hero-frac"><b>${combined.present}</b> attended of <b>${combined.total}</b> total lectures</div>
-          <div class="hero-bar">
-            <div class="hero-bar-track">
-              <div class="hero-bar-fill" style="transform:scaleX(${Math.min(1, combined.pct/100)});"></div>
-              <div class="hero-bar-threshold" style="left:${THRESHOLD}%;"></div>
-            </div>
-            <div class="hero-bar-bottom">
-              <span>0%</span><span>${THRESHOLD}% threshold</span><span>100%</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="dash-msg">
-        <div class="msg is-${msg.cls}">${msg.html}</div>
-      </div>
-
-      <div class="dash-subjects">
-        <div class="card">
-          <div class="card-head">
-            <h3 class="card-title">Per subject</h3>
-            <span class="card-sub">${enrolledCount} enrolled</span>
-          </div>
-          <div class="subjects">
-            ${across.map(r => renderSubjRow(r)).join('')}
-          </div>
-        </div>
-      </div>
-
-      <div class="dash-class">
-        <div class="card">
-          <div class="card-head"><h3 class="card-title">Compared to your class</h3></div>
-          <div class="stat-row">
-            <span class="stat-row-l">Your combined attendance</span>
-            <span class="stat-row-v" style="color:var(--${cls});">${combined.pct.toFixed(1)}%</span>
-          </div>
-          <div class="stat-row">
-            <span class="stat-row-l">Class combined average</span>
-            <span class="stat-row-v">${classAvgCombined.toFixed(1)}%</span>
-          </div>
-          <div class="stat-row">
-            <span class="stat-row-l">Difference</span>
-            <span class="stat-row-v" style="color:${combined.pct >= classAvgCombined ? 'var(--good)' : 'var(--bad)'};">
-              ${combined.pct >= classAvgCombined ? '+' : ''}${(combined.pct - classAvgCombined).toFixed(1)} pts
-            </span>
-          </div>
-          ${classRank ? `<div class="stat-row">
-            <span class="stat-row-l">Combined rank</span>
-            <span class="stat-row-v">#${classRank} <small>of ${classTotal}</small></span>
-          </div>` : ''}
-          ${across.filter(r => r.record && r.record.marks !== null).map(r => `
-            <div class="stat-row">
-              <span class="stat-row-l">${escapeHtml(r.config.short)} · attendance marks</span>
-              <span class="stat-row-v">${r.record.marks}<small>/ 10</small></span>
-            </div>`).join('')}
-        </div>
-      </div>
-
-      <div class="dash-alert">${lowSubjects.length ? `<div class="msg is-bad">
-          <b>⚠ Below threshold in ${lowSubjects.length} subject${lowSubjects.length === 1 ? '' : 's'}:</b>
-          ${lowSubjects.map(r => `<b>${escapeHtml(r.config.short)}</b> (${r.record.pct.toFixed(0)}%)`).join(', ')}.
-        </div>` : ''}</div>
-
-      <div class="dash-trend">
-        <div class="card">
-          <div class="card-head">
-            <h3 class="card-title">Monthly view</h3>
-            <div class="view-toggle">
-              <button class="vt-btn ${STATE.chartView === 'trend' ? 'is-active' : ''}"
-                onclick="setChartView('trend')">Trend</button>
-              <button class="vt-btn ${STATE.chartView === 'matrix' ? 'is-active' : ''}"
-                onclick="setChartView('matrix')">Matrix</button>
-            </div>
-          </div>
-          ${STATE.chartView === 'trend' ? `
-            <div class="chart-wrap">${renderTrend(across)}</div>
-            <div class="chart-legend">
-              ${SUBJECTS.map(s =>
-                `<span class="chart-legend-item" data-series="${s.id}">
-                  <span class="chart-legend-dot" style="background:${s.color};"></span>${escapeHtml(s.short)}
-                </span>`).join('')}
-              <span class="chart-legend-item">
-                <span class="chart-legend-thr"></span>${THRESHOLD}% threshold
-              </span>
-            </div>
-          ` : renderHeatMatrix(across)}
-        </div>
-      </div>
-
-    </div>
-  `;
-    }
-
     function topRowHtml(latestFetch) {
       return `<div class="top-row">
     <button class="back-btn" onclick="goLogin()">← Back</button>
     <span class="top-meta">Updated ${fmtAgo(latestFetch)}<button onclick="refreshAll()">Refresh</button></span>
   </div>`;
-    }
-
-    function renderSubjRow(r) {
-      if (!r.record) {
-        if (r.loadStatus === 'loading' || r.loadStatus === 'idle') {
-          return `<div class="subj-row">
-        <span class="subj-row-color" style="background:${r.config.color};"></span>
-        <div class="subj-row-meta">
-          <div class="subj-row-name">${escapeHtml(r.config.short)}</div>
-          <div class="subj-row-sub">${escapeHtml(r.config.code)} · loading…</div>
-        </div>
-        <div></div>
-      </div>`;
-        }
-        if (r.loadStatus === 'err') {
-          return `<div class="subj-row">
-        <span class="subj-row-color" style="background:var(--bad);"></span>
-        <div class="subj-row-meta">
-          <div class="subj-row-name">${escapeHtml(r.config.short)}</div>
-          <div class="subj-row-sub" style="color:var(--bad);">${escapeHtml(r.subj.error || 'load failed')}</div>
-        </div>
-        <button class="back-btn" onclick="fetchSubject('${r.config.id}')"
-          style="font-size:11px;text-decoration:underline;">retry</button>
-      </div>`;
-        }
-        return `<div class="subj-row">
-      <span class="subj-row-color" style="background:var(--border-2);"></span>
-      <div class="subj-row-meta">
-        <div class="subj-row-name">${escapeHtml(r.config.short)}</div>
-        <div class="subj-row-sub">${escapeHtml(r.config.code)} · not enrolled</div>
-      </div>
-      <div></div>
-    </div>`;
-      }
-
-      const rec = r.record;
-      const cls = classify(rec.pct);
-      return `<div class="subj-row">
-    <span class="subj-row-color" style="background:${r.config.color};"></span>
-    <div class="subj-row-meta">
-      <div class="subj-row-name">${escapeHtml(r.config.short)}</div>
-      <div class="subj-row-sub">${escapeHtml(r.config.code)} · ${escapeHtml(r.config.prof)}</div>
-    </div>
-    <div>
-      <div class="subj-row-pct is-${cls}">${rec.pct.toFixed(1)}<small>%</small></div>
-      <div class="subj-row-frac">${rec.present}/${rec.total}</div>
-    </div>
-    <div class="subj-row-bar">
-      <div class="subj-row-bar-fill is-${cls}" style="transform:scaleX(${Math.min(1, rec.pct/100)});"></div>
-      <div class="subj-row-bar-thr" style="left:${THRESHOLD}%;"></div>
-    </div>
-  </div>`;
-    }
-
-    function renderHeatMatrix(across) {
-      const monthSet = new Set();
-      for (const r of across) for (const m of (r.subj.monthly || [])) monthSet.add(m.month);
-      const months = [...monthSet].sort((a, b) => MONTH_ORDER.indexOf(a) - MONTH_ORDER.indexOf(b));
-      const enrolled = across.filter(r => r.record);
-      if (!months.length || !enrolled.length) return '<div class="chart-empty">No monthly data yet.</div>';
-
-      function dataCell(pct, present, total) {
-        const cls = classify(pct);
-        return `<td class="hm-cell hm-cell-${cls}" title="${present}/${total} · ${pct.toFixed(1)}%">
-          <div class="hm-pct">${pct.toFixed(0)}%</div>
-          <div class="hm-frac">${present}/${total}</div>
-        </td>`;
-      }
-
-      const header = `<tr>
-        <th class="hm-th hm-th-label"></th>
-        ${months.map(m => `<th class="hm-th">${m}</th>`).join('')}
-        <th class="hm-th hm-th-total">All</th>
-      </tr>`;
-
-      const bodyRows = enrolled.map(r => {
-        const monthlyCells = months.map(m => {
-          const mm = r.record.byMonth.find(x => x.month === m);
-          if (!mm || mm.total === 0)
-            return `<td class="hm-cell hm-cell-empty" title="No lectures held">—</td>`;
-          return dataCell(mm.pct, mm.present, mm.total);
-        }).join('');
-        const overallCls = classify(r.record.pct);
-        return `<tr>
-          <th class="hm-row-label">
-            <div class="hm-subject">
-              <span class="hm-dot" style="background:${r.config.color};"></span>
-              ${escapeHtml(r.config.short)}
-            </div>
-          </th>
-          ${monthlyCells}
-          <td class="hm-cell hm-cell-${overallCls} hm-total-cell"
-              title="Overall · ${r.record.pct.toFixed(1)}%">
-            <div class="hm-pct">${r.record.pct.toFixed(0)}%</div>
-            <div class="hm-frac">${r.record.present}/${r.record.total}</div>
-          </td>
-        </tr>`;
-      }).join('');
-
-      // Month-average row across enrolled subjects
-      const avgRow = (() => {
-        const avgCells = months.map(m => {
-          const vals = enrolled.map(r => {
-            const mm = r.record.byMonth.find(x => x.month === m);
-            return (mm && mm.total > 0) ? mm.pct : null;
-          }).filter(v => v !== null);
-          if (!vals.length) return `<td class="hm-cell hm-cell-empty">—</td>`;
-          const avg = vals.reduce((a, v) => a + v, 0) / vals.length;
-          const cls = classify(avg);
-          return `<td class="hm-cell hm-cell-${cls}" title="Class avg · ${avg.toFixed(1)}%">
-            <div class="hm-pct">${avg.toFixed(0)}%</div>
-            <div class="hm-frac">avg</div>
-          </td>`;
-        }).join('');
-        const allAvgs = enrolled.map(r => r.record.pct);
-        const overall = allAvgs.reduce((a, v) => a + v, 0) / allAvgs.length;
-        const oCls = classify(overall);
-        return `<tr style="border-top:2px solid var(--border);">
-          <th class="hm-row-label">
-            <div class="hm-subject" style="color:var(--fg-mute);font-style:italic;">
-              <span class="hm-dot" style="background:var(--border-2);"></span>avg
-            </div>
-          </th>
-          ${avgCells}
-          <td class="hm-cell hm-cell-${oCls} hm-total-cell" title="Overall avg · ${overall.toFixed(1)}%">
-            <div class="hm-pct">${overall.toFixed(0)}%</div>
-            <div class="hm-frac">avg</div>
-          </td>
-        </tr>`;
-      })();
-
-      return `<div class="hm-wrap">
-        <table class="hm-table">
-          <thead>${header}</thead>
-          <tbody>${bodyRows}${avgRow}</tbody>
-        </table>
-        <div class="hm-legend">
-          <span class="hm-legend-item hm-cell-good">≥85% on track</span>
-          <span class="hm-legend-item hm-cell-warn">${THRESHOLD}–84% watch list</span>
-          <span class="hm-legend-item hm-cell-bad">&lt;${THRESHOLD}% below threshold</span>
-        </div>
-      </div>`;
     }
 
     function computeOverallRanks(subjects, subjectStates) {
@@ -2142,6 +1840,11 @@
     window.refreshAll = function () { for (const s of SUBJECTS) fetchSubject(s.id); };
     window.setChartView = function (v) { STATE.chartView = v; render(); };
 window.fetchSubject = fetchSubject;
+
+    // Flush dashboard render as soon as the deferred MagicBento bundle is ready
+    window.addEventListener('magic-bento-ready', () => {
+      if (STATE.view === 'dashboard' && STATE.studentRoll) _doRender();
+    });
 
     // Boot: render from cache immediately (synchronous), then refresh stale subjects in background
     _doRender();
