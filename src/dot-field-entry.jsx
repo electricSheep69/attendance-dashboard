@@ -9,6 +9,8 @@ import {
 import TechText from './TechText.jsx';
 import VariableProximity from './VariableProximity.jsx';
 import SpecularButton from './SpecularButton.jsx';
+import ContextMeter from './ContextMeter.jsx';
+import LightRays from './LightRays.jsx';
 import {
   mountDashboardBento,
   mountStateBento,
@@ -142,9 +144,121 @@ function NavSpecularButton({ kind, onClick }) {
   );
 }
 
+function SheetStatusMeter({ subjects, onRetry }) {
+  const theme = usePageTheme();
+  const isDark = theme === 'dark';
+
+  const totalCount = subjects.length || 1;
+  const okCount = subjects.filter(s => s.loadStatus === 'ok').length;
+  const errCount = subjects.filter(s => s.loadStatus === 'err').length;
+  const loadingCount = subjects.filter(s => s.loadStatus === 'loading' || s.loadStatus === 'idle').length;
+  const totalLectures = subjects.reduce((a, s) => a + (s.lectures || 0), 0);
+  const maxLectures = Math.max(1, ...subjects.map(s => s.lectures || 0));
+
+  const items = subjects.map(s => {
+    const isErr = s.loadStatus === 'err';
+    const isLoad = s.loadStatus === 'loading' || s.loadStatus === 'idle';
+    const studentText = `${s.students} student${s.students === 1 ? '' : 's'}`;
+    return {
+      id: s.id,
+      label: s.short,
+      meta: s.code,
+      tokens: 1,
+      color: isErr ? (isDark ? '#f87171' : '#dc2626') : isLoad ? (isDark ? '#fbbf24' : '#b45309') : s.color,
+      segmentColor: isErr
+        ? (isDark ? '#f87171' : '#dc2626')
+        : isLoad
+          ? (isDark ? 'rgba(251, 191, 36, 0.55)' : 'rgba(180, 83, 9, 0.45)')
+          : s.color,
+      fillRatio: isErr ? 0.14 : isLoad ? 0.28 : Math.max(0.22, (s.lectures || 0) / maxLectures),
+      valueText: isErr ? 'Retry ↻' : isLoad ? 'Syncing…' : studentText,
+      countColor: isErr ? 'var(--bad)' : isLoad ? 'var(--warn)' : undefined,
+      dialText: isErr ? '!' : isLoad ? '…' : `${s.lectures || 0}`,
+      subText: isErr
+        ? `${s.code} · ${s.error || 'Load failed'} — click to retry`
+        : isLoad
+          ? `${s.code} · Fetching from Google Sheets…`
+          : `${s.code} · ${studentText} · ${s.lectures || 0} lectures`,
+      loadStatus: s.loadStatus
+    };
+  });
+
+  const compactLabel =
+    errCount > 0
+      ? `${okCount}/${totalCount} live`
+      : loadingCount > 0
+        ? `Syncing ${okCount}/${totalCount}`
+        : `${okCount}/${totalCount} live`;
+
+  const captionText =
+    errCount > 0
+      ? `${errCount} sheet${errCount === 1 ? '' : 's'} failed · click a row to retry`
+      : loadingCount > 0
+        ? 'Fetching live attendance sheets…'
+        : `All ${totalCount} Google Sheets connected`;
+
+  return (
+    <ContextMeter
+      title="Google Sheets"
+      limit={totalCount}
+      segments={Math.min(96, totalCount * 7)}
+      defaultOpen={false}
+      showRemaining={true}
+      surfaceColor={isDark ? '#161618' : '#ffffff'}
+      color={isDark ? '#f4f3ef' : '#161614'}
+      duration={360}
+      width={720}
+      collapsedWidth={174}
+      radius={16}
+      items={items}
+      compactLabel={compactLabel}
+      captionText={captionText}
+      percentOverride={`${okCount}/${totalCount}`}
+      remainingLabel={errCount > 0 ? 'Status' : 'Total held'}
+      remainingValue={
+        errCount > 0
+          ? `${errCount} failed · ${totalLectures} lectures`
+          : `${totalLectures} lectures`
+      }
+      alertState={errCount > 0}
+      className="login-sheet-meter"
+      onSelect={item => {
+        if (item && item.loadStatus === 'err') onRetry?.(item.id);
+      }}
+    />
+  );
+}
+
+function ThemedLightRays() {
+  const theme = usePageTheme();
+  const isDark = theme === 'dark';
+
+  return (
+    <LightRays
+      raysOrigin="top-center"
+      raysColor={isDark ? '#f4f3ef' : '#c9c4ba'}
+      raysSpeed={0.9}
+      lightSpread={0.55}
+      rayLength={3}
+      raySharpness={0.42}
+      glow={isDark ? 0.68 : 0.5}
+      haze={0.28}
+      atmosphere={isDark ? 0.45 : 0.15}
+      intensity={isDark ? 1.15 : 1.45}
+      followMouse
+      mouseInfluence={0.12}
+      lightMode={!isDark}
+      opacity={isDark ? 0.88 : 0.46}
+      intro
+    />
+  );
+}
+
 const roots = {
+  rays: { root: null, el: null },
   title: { root: null, el: null },
   sub: { root: null, el: null },
+  status: { root: null, el: null },
   lookup: { root: null, el: null },
   back: { root: null, el: null },
   refresh: { root: null, el: null }
@@ -188,6 +302,17 @@ window.TechTextTitle = {
     clearSlot('title');
     clearSlot('sub');
   }
+};
+
+window.LightRaysBG = {
+  mount: container => renderInto('rays', container, <ThemedLightRays />),
+  unmount: () => clearSlot('rays')
+};
+
+window.SheetStatusUI = {
+  mount: (container, subjects, onRetry) =>
+    renderInto('status', container, <SheetStatusMeter subjects={subjects} onRetry={onRetry} />),
+  unmount: () => clearSlot('status')
 };
 
 window.SpecularButtonUI = {

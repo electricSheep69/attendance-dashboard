@@ -18,6 +18,7 @@
   <script defer src="dot-field.js"></script>
   <style>
     :root {
+      color-scheme: light;
       --bg: #f2f1ec;
       --surface: #ffffff;
       --surface-2: #eae8e1;
@@ -56,6 +57,7 @@
     }
 
     [data-theme="dark"] {
+      color-scheme: dark;
       --bg: #0e0e10;
       --surface: #161618;
       --surface-2: rgba(255, 255, 255, 0.045);
@@ -141,6 +143,20 @@
       color: var(--accent);
     }
 
+    #light-rays-root {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    body.is-login-view::before {
+      opacity: 0;
+    }
+
     .wrap {
       max-width: 760px;
       margin: 0 auto;
@@ -213,7 +229,7 @@
 
     .brand-sub {
       font-size: 11.5px;
-      color: var(--fg-dim);
+      color: var(--fg-mute);
       letter-spacing: .04em;
       text-transform: uppercase;
       font-weight: 500;
@@ -374,6 +390,24 @@
         font-size: 14px;
         margin-bottom: 22px;
       }
+    }
+
+    .login-meter-slot {
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    .login-sheet-meter {
+      justify-content: flex-start;
+    }
+
+    .login-sheet-meter .context-meter__list {
+      max-height: 360px;
+    }
+
+    .login-sheet-meter .context-meter__count {
+      min-width: 78px;
     }
 
     .subj-strip {
@@ -1344,6 +1378,7 @@
 </head>
 
 <body>
+  <div id="light-rays-root" aria-hidden="true"></div>
   <div class="wrap">
     <div class="brand">
       <div class="brand-mark"><img src="assets/mba-ba-logo.png" alt="MBA-BA" width="36" height="36" fetchpriority="high"/></div>
@@ -1692,8 +1727,11 @@
       const main = document.getElementById('main');
       const wrap = document.querySelector('.wrap');
       if (STATE.view === 'dashboard' && STATE.studentRoll) {
+        if (window.LightRaysBG) window.LightRaysBG.unmount();
         if (window.TechTextTitle) window.TechTextTitle.unmount();
+        if (window.SheetStatusUI) window.SheetStatusUI.unmount();
         if (window.SpecularButtonUI) window.SpecularButtonUI.unmountLookup();
+        document.body.classList.remove('is-login-view');
         if (wrap) {
           wrap.classList.add('is-dashboard');
           wrap.classList.remove('is-login');
@@ -1717,12 +1755,14 @@
         }
         document.documentElement.classList.remove('is-dash-frame');
         document.body.classList.remove('is-dash-frame');
+        document.body.classList.add('is-login-view');
+        if (window.LightRaysBG) {
+          window.LightRaysBG.mount(document.getElementById('light-rays-root'));
+        }
         if (!document.getElementById('login-tech-title')) {
           main.innerHTML = renderLogin();
           wireLogin();
         } else {
-          const strip = document.getElementById('login-subj-strip');
-          if (strip) strip.innerHTML = renderSubjStrip();
           const hint = document.getElementById('login-hint');
           if (hint) hint.innerHTML = renderLoginHint();
         }
@@ -1733,7 +1773,31 @@
             `One screen, all subjects. Enter your roll number to see overall and per-subject standing, monthly trends, and what it takes to stay above ${THRESHOLD}%.`
           );
         }
+        syncSheetStatus();
         syncLookupButton();
+      }
+    }
+
+    function syncSheetStatus() {
+      const slot = document.getElementById('login-meter-slot');
+      if (!slot) return;
+      if (window.SheetStatusUI) {
+        const summary = SUBJECTS.map(s => {
+          const data = STATE.subjects[s.id];
+          return {
+            id: s.id,
+            code: s.code,
+            short: s.short,
+            color: s.color,
+            loadStatus: data.loadStatus,
+            students: data.students.length,
+            lectures: data.deliveredTotal || 0,
+            error: data.error
+          };
+        });
+        window.SheetStatusUI.mount(slot, summary, id => fetchSubject(id));
+      } else {
+        slot.innerHTML = `<div class="subj-strip">${renderSubjStrip()}</div>`;
       }
     }
 
@@ -1868,7 +1932,9 @@
     </h1>
     <p class="login-sub" id="login-sub-proximity">One screen, all subjects. Enter your roll number to see overall and per-subject standing, monthly trends, and what it takes to stay above <b>${THRESHOLD}%</b>.</p>
 
-    <div class="subj-strip" id="login-subj-strip">${renderSubjStrip()}</div>
+    <div class="login-meter-slot" id="login-meter-slot">
+      <div class="subj-strip">${renderSubjStrip()}</div>
+    </div>
 
     <div class="lookup">
       <label class="lookup-lbl" for="roll-input">Your roll number</label>
