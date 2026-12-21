@@ -41,7 +41,7 @@
     padding: 16px;
   }
 
-  .dash-bento > .magic-bento__cell:nth-child(1) .mb-hero-reflective .reflective-card__content {
+  .dash-bento > .magic-bento__cell:nth-child(1) .mb-hero-holo .holo-card__content {
     padding: 16px;
   }
 }
@@ -189,7 +189,7 @@
     overflow: hidden;
   }
 
-  .dash-bento > .magic-bento__cell:nth-child(1) .mb-hero-reflective .reflective-card__content {
+  .dash-bento > .magic-bento__cell:nth-child(1) .mb-hero-holo .holo-card__content {
     padding: 14px 16px;
   }
 
@@ -402,7 +402,7 @@
     padding: 10px 13px;
   }
 
-  .dash-bento > .magic-bento__cell:nth-child(1) .mb-hero-reflective .reflective-card__content {
+  .dash-bento > .magic-bento__cell:nth-child(1) .mb-hero-holo .holo-card__content {
     padding: 10px 13px;
   }
 
@@ -559,7 +559,7 @@
   font-family: var(--mono);
 }
 
-/* Hero cell: seamless single-card frame powered by ReflectiveCard */
+/* Hero cell: seamless single-card frame powered by HoloCard */
 .dash-bento > .magic-bento__cell:nth-child(1) {
   z-index: 6;
 }
@@ -583,73 +583,67 @@
   overflow: visible;
 }
 
-.mb-hero-reflective {
+.mb-hero-holo {
   flex: 1;
   min-height: 0;
-  display: flex;
-  flex-direction: column;
   user-select: text;
   -webkit-user-select: text;
+  --hc-shadow-bg: rgba(0, 0, 0, 0.5);
 }
 
-.mb-hero-reflective .reflective-card__body {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
+.mb-hero-holo .holo-card__face--front {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
 }
 
-.mb-hero-reflective .reflective-card__body::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 4px;
-  z-index: 3;
-  background: var(--accent);
-  pointer-events: none;
-}
-
-.mb-hero-reflective.is-good .reflective-card__body::before {
-  background: var(--good);
-}
-
-.mb-hero-reflective.is-warn .reflective-card__body::before {
-  background: var(--warn);
-}
-
-.mb-hero-reflective.is-bad .reflective-card__body::before {
-  background: var(--bad);
-}
-
-.mb-hero-reflective .reflective-card__content {
-  flex: 1;
+.mb-hero-holo .holo-card__content {
   padding: 18px 20px;
 }
 
-.mb-hero-reflective .mb-hero-roll,
-.mb-hero-reflective .hero-frac,
-.mb-hero-reflective .hero-bar-bottom {
-  color: color-mix(in srgb, var(--rc-ink) 74%, transparent);
+/* Soft scrim ensures crisp text contrast when holo foil catches the light */
+.mb-hero-holo .holo-card__content::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    ellipse 95% 88% at 32% 50%,
+    rgba(14, 14, 16, 0.54) 0%,
+    rgba(14, 14, 16, 0.38) 65%,
+    rgba(14, 14, 16, 0.24) 100%
+  );
+  pointer-events: none;
 }
 
-.mb-hero-reflective .hero-bar-track {
-  background: color-mix(in srgb, var(--rc-ink) 16%, transparent);
+.mb-hero-holo .mb-hero-name,
+.mb-hero-holo .mb-hero-roll,
+.mb-hero-holo .hero-frac,
+.mb-hero-holo .hero-bar-bottom {
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
 }
 
-.mb-hero-reflective .hero-badge {
+.mb-hero-holo .mb-hero-roll,
+.mb-hero-holo .hero-frac,
+.mb-hero-holo .hero-bar-bottom {
+  color: color-mix(in srgb, var(--mb-ink) 78%, transparent);
+}
+
+.mb-hero-holo .hero-bar-track {
+  background: color-mix(in srgb, var(--mb-ink) 18%, transparent);
+}
+
+.mb-hero-holo .hero-badge {
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
 
-/* Hero content inside ReflectiveCard */
+/* Hero content inside HoloCard */
 .mb-hero {
   display: flex;
   flex-direction: column;
   height: 100%;
   justify-content: space-between;
-  padding-left: 4px;
 }
 
 .mb-hero-top {

@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { HugeiconsIcon } from '@hugeicons/react';
 import {
@@ -11,37 +10,14 @@ import VariableProximity from './VariableProximity.jsx';
 import SpecularButton from './SpecularButton.jsx';
 import ContextMeter from './ContextMeter.jsx';
 import LightRays from './LightRays.jsx';
+import CircularText from './CircularText.jsx';
 import {
   mountDashboardBento,
   mountStateBento,
   unmountDashboardBento
 } from './dashboard-bento.jsx';
 
-function readTheme() {
-  return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-}
-
-function usePageTheme() {
-  const [theme, setTheme] = useState(readTheme);
-
-  useEffect(() => {
-    const sync = () => setTheme(readTheme());
-    sync();
-    const observer = new MutationObserver(sync);
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['data-theme']
-    });
-    return () => observer.disconnect();
-  }, []);
-
-  return theme;
-}
-
 function LoginTechTitle({ text }) {
-  const theme = usePageTheme();
-  const isDark = theme === 'dark';
-
   return (
     <TechText
       text={text}
@@ -51,7 +27,7 @@ function LoginTechTitle({ text }) {
       letterSpacing={-0.035}
       align="left"
       color="currentColor"
-      accentColor={isDark ? '#d4d4ce' : '#57534e'}
+      accentColor="#d4d4ce"
       reveal="letter"
       dashLength={4}
       dashGap={2}
@@ -77,25 +53,22 @@ function LoginSubProximity({ text }) {
 }
 
 function LookupSpecularButton({ disabled, onClick }) {
-  const theme = usePageTheme();
-  const isDark = theme === 'dark';
-
   return (
     <SpecularButton
       size="md"
       radius={10}
-      tint={isDark ? '#f4f3ef' : '#161614'}
-      tintOpacity={isDark ? 0.08 : 0.055}
+      tint="#f4f3ef"
+      tintOpacity={0.08}
       blur={14}
-      textColor={isDark ? '#f4f3ef' : '#161614'}
-      lineColor={isDark ? '#f4f3ef' : '#161614'}
-      baseColor={isDark ? '#4a4a50' : '#c8c5bc'}
-      intensity={isDark ? 1 : 0.72}
-      idleIntensity={isDark ? 0.42 : 0.34}
+      textColor="#f4f3ef"
+      lineColor="#f4f3ef"
+      baseColor="#4a4a50"
+      intensity={1}
+      idleIntensity={0.42}
       shineSize={14}
       shineFade={38}
       thickness={1.25}
-      glow={isDark ? 0.85 : 0.38}
+      glow={0.85}
       followMouse
       proximity={240}
       autoAnimate={!disabled}
@@ -112,26 +85,24 @@ function LookupSpecularButton({ disabled, onClick }) {
 }
 
 function NavSpecularButton({ kind, onClick }) {
-  const theme = usePageTheme();
-  const isDark = theme === 'dark';
   const isBack = kind === 'back';
 
   return (
     <SpecularButton
       size="sm"
       radius={10}
-      tint={isDark ? '#f4f3ef' : '#161614'}
-      tintOpacity={isDark ? 0.055 : 0.038}
+      tint="#f4f3ef"
+      tintOpacity={0.055}
       blur={14}
-      textColor={isDark ? '#f4f3ef' : '#161614'}
-      lineColor={isDark ? '#f4f3ef' : '#161614'}
-      baseColor={isDark ? '#424248' : '#cfccc4'}
-      intensity={isDark ? 0.9 : 0.65}
-      idleIntensity={isDark ? 0.36 : 0.28}
+      textColor="#f4f3ef"
+      lineColor="#f4f3ef"
+      baseColor="#424248"
+      intensity={0.9}
+      idleIntensity={0.36}
       shineSize={12}
       shineFade={36}
       thickness={1.15}
-      glow={isDark ? 0.7 : 0.32}
+      glow={0.7}
       followMouse
       proximity={200}
       onClick={onClick}
@@ -149,9 +120,6 @@ function NavSpecularButton({ kind, onClick }) {
 }
 
 function SheetStatusMeter({ subjects, onRetry }) {
-  const theme = usePageTheme();
-  const isDark = theme === 'dark';
-
   const totalCount = subjects.length || 1;
   const okCount = subjects.filter(s => s.loadStatus === 'ok').length;
   const errCount = subjects.filter(s => s.loadStatus === 'err').length;
@@ -168,11 +136,11 @@ function SheetStatusMeter({ subjects, onRetry }) {
       label: s.short,
       meta: s.code,
       tokens: 1,
-      color: isErr ? (isDark ? '#f87171' : '#dc2626') : isLoad ? (isDark ? '#fbbf24' : '#b45309') : s.color,
+      color: isErr ? '#f87171' : isLoad ? '#fbbf24' : s.color,
       segmentColor: isErr
-        ? (isDark ? '#f87171' : '#dc2626')
+        ? '#f87171'
         : isLoad
-          ? (isDark ? 'rgba(251, 191, 36, 0.55)' : 'rgba(180, 83, 9, 0.45)')
+          ? 'rgba(251, 191, 36, 0.55)'
           : s.color,
       fillRatio: isErr ? 0.14 : isLoad ? 0.28 : Math.max(0.22, (s.lectures || 0) / maxLectures),
       valueText: isErr ? 'Retry ↻' : isLoad ? 'Syncing…' : studentText,
@@ -208,8 +176,8 @@ function SheetStatusMeter({ subjects, onRetry }) {
       segments={Math.min(96, totalCount * 7)}
       defaultOpen={false}
       showRemaining={true}
-      surfaceColor={isDark ? 'rgba(22, 22, 25, 0.72)' : 'rgba(255, 255, 255, 0.78)'}
-      color={isDark ? '#f4f3ef' : '#161614'}
+      surfaceColor="rgba(22, 22, 25, 0.72)"
+      color="#f4f3ef"
       duration={360}
       width={720}
       collapsedWidth={174}
@@ -234,34 +202,57 @@ function SheetStatusMeter({ subjects, onRetry }) {
 }
 
 function ThemedLightRays({ mode = 'login' }) {
-  const theme = usePageTheme();
-  const isDark = theme === 'dark';
   const isDash = mode === 'dashboard';
 
   return (
     <LightRays
       raysOrigin="top-center"
-      raysColor={isDark ? '#f4f3ef' : '#c9c4ba'}
+      raysColor="#f4f3ef"
       raysSpeed={isDash ? 0.6 : 0.9}
       lightSpread={isDash ? 0.75 : 0.55}
       rayLength={3}
       raySharpness={isDash ? 0.28 : 0.42}
-      glow={isDark ? (isDash ? 0.45 : 0.68) : (isDash ? 0.32 : 0.5)}
+      glow={isDash ? 0.45 : 0.68}
       haze={0.28}
-      atmosphere={isDark ? 0.45 : 0.15}
-      intensity={isDark ? (isDash ? 0.9 : 1.15) : (isDash ? 1.1 : 1.45)}
+      atmosphere={0.45}
+      intensity={isDash ? 0.9 : 1.15}
       followMouse
       mouseInfluence={isDash ? 0.08 : 0.12}
       cursorShadow={!isDash}
-      lightMode={!isDark}
-      opacity={isDark ? (isDash ? 0.48 : 0.88) : (isDash ? 0.28 : 0.46)}
+      lightMode={false}
+      opacity={isDash ? 0.48 : 0.88}
       intro
     />
   );
 }
 
+function BrandCircularSeal() {
+  return (
+    <CircularText
+      text="DSE • MBA • SEM II • "
+      onHover="slowDown"
+      direction="counterclockwise"
+      spinDuration={26}
+      size={56}
+      fontSize={6.9}
+      fontWeight={700}
+      color="rgba(244, 243, 239, 0.72)"
+      fill={true}
+      repeat={1}
+      ring
+      ringColor="rgba(244, 243, 239, 0.18)"
+      draggable
+      hoverTilt={12}
+      className="brand-circular-text"
+    >
+      <span className="brand-circular-dot" aria-hidden="true">II</span>
+    </CircularText>
+  );
+}
+
 const roots = {
   rays: { root: null, el: null },
+  seal: { root: null, el: null },
   title: { root: null, el: null },
   sub: { root: null, el: null },
   status: { root: null, el: null },
@@ -314,6 +305,11 @@ window.LightRaysBG = {
   mount: (container, mode = 'login') =>
     renderInto('rays', container, <ThemedLightRays mode={mode} />),
   unmount: () => clearSlot('rays')
+};
+
+window.CircularTextUI = {
+  mount: container => renderInto('seal', container, <BrandCircularSeal />),
+  unmount: () => clearSlot('seal')
 };
 
 window.SheetStatusUI = {

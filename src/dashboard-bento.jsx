@@ -15,7 +15,7 @@ import {
 } from '@hugeicons/core-free-icons';
 
 import MagicBento from './MagicBento.jsx';
-import ReflectiveCard from './ReflectiveCard.jsx';
+import HoloCard from './HoloCard.jsx';
 import CountUp from './CountUp.jsx';
 import './dashboard-bento.css';
 
@@ -465,39 +465,35 @@ function DashboardBento({ data, callbacks }) {
     enrolledCount,
     lowSubjects,
     chartView,
-    theme,
+    holoPreset = 'bursts',
     threshold
   } = data;
 
-  const isDark = theme === 'dark';
-  const glowColor = isDark ? '244, 243, 239' : '22, 22, 20';
-  const cardSolid = isDark ? '#151517' : '#fcfbf9';
+  const glowColor = '244, 243, 239';
+  const cardSolid = '#151517';
 
   const items = [
     {
       id: 'hero',
       colSpan: 1,
       content: (
-        <ReflectiveCard
-          theme={theme}
-          webcam={false}
-          tint={isDark ? '#e8e7e2' : '#ffffff'}
-          metalness={isDark ? 0.92 : 0.85}
-          roughness={isDark ? 0.34 : 0.32}
-          blurStrength={6}
-          grayscale={1}
-          warp={0.55}
-          warpScale={1}
-          shine={isDark ? 0.95 : 0.9}
-          bevel={2.5}
-          glare={isDark ? 0.48 : 0.42}
-          enableTilt={true}
-          tiltStrength={6}
-          intro={false}
+        <HoloCard
+          preset={holoPreset}
+          surfaceColor="#161618"
+          foilColor="#e2e6ec"
+          intensity={0.42}
+          scale={1.05}
+          edgeSparkle={0}
+          frame={0}
+          glare={0.45}
+          tiltMax={6}
+          hoverScale={1.015}
+          radius={16}
           width="100%"
           height="100%"
-          radius={16}
-          className={`mb-hero-reflective is-${cls}`}
+          idle={true}
+          shadow={true}
+          className={`mb-hero-holo is-${cls}`}
         >
           <div className="mb-hero">
             <div className="mb-hero-top">
@@ -537,7 +533,7 @@ function DashboardBento({ data, callbacks }) {
               </div>
             </div>
           </div>
-        </ReflectiveCard>
+        </HoloCard>
       )
     },
     {
@@ -708,7 +704,7 @@ function DashboardBento({ data, callbacks }) {
       rowHeight={140}
       gap={12}
       radius={16}
-      theme={theme}
+      theme="dark"
       glowColor={glowColor}
       enableBorderGlow={true}
       enableSpotlight={true}
@@ -722,9 +718,8 @@ function DashboardBento({ data, callbacks }) {
   );
 }
 
-function StateCard({ kind, roll, theme }) {
-  const isDark = theme === 'dark';
-  const glowColor = isDark ? '244, 243, 239' : '22, 22, 20';
+function StateCard({ kind, roll }) {
+  const glowColor = '244, 243, 239';
   const content =
     kind === 'loading' ? (
       <span className="pill is-loading">
@@ -748,7 +743,7 @@ function StateCard({ kind, roll, theme }) {
       rowHeight={140}
       gap={14}
       radius={16}
-      theme={theme}
+      theme="dark"
       glowColor={glowColor}
       enableBorderGlow={true}
       enableSpotlight={true}

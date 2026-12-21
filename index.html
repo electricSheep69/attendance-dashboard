@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
   <meta charset="utf-8" />
@@ -18,45 +18,6 @@
   <script defer src="dot-field.js"></script>
   <style>
     :root {
-      color-scheme: light;
-      --bg: #f2f1ec;
-      --surface: #ffffff;
-      --surface-2: #eae8e1;
-      --mb-ui-surface: linear-gradient(180deg, rgba(255, 255, 255, 0.82) 0%, rgba(250, 249, 246, 0.74) 100%);
-      --mb-ui-edge: rgba(22, 22, 20, 0.09);
-      --mb-ui-highlight: rgba(255, 255, 255, 0.95);
-      --mb-ui-shadow: 0 18px 40px -28px rgba(22, 22, 20, 0.2), 0 4px 14px -10px rgba(22, 22, 20, 0.1);
-      --border: rgba(22, 22, 20, 0.09);
-      --border-2: rgba(22, 22, 20, 0.16);
-      --fg: #161614;
-      --fg-mute: rgba(22, 22, 20, 0.62);
-      --fg-dim: rgba(22, 22, 20, 0.42);
-      --accent: #161614;
-      --accent-soft: rgba(22, 22, 20, 0.065);
-      --good: #059669;
-      --good-soft: #d1fae5;
-      --warn: #b45309;
-      --warn-soft: #fef3c7;
-      --bad: #dc2626;
-      --bad-soft: #fee2e2;
-      /* oklch(L C H) — equal L = equal brightness; C maximised per hue */
-      --series-1: oklch(0.58 0.22 25);
-      --series-2: oklch(0.64 0.18 58);
-      --series-3: oklch(0.66 0.15 110);
-      --series-4: oklch(0.58 0.20 155);
-      --series-5: oklch(0.58 0.15 205);
-      --series-6: oklch(0.52 0.21 258);
-      --series-7: oklch(0.56 0.20 302);
-      --series-8: oklch(0.56 0.21 342);
-      --sans: 'Roboto Flex', ui-sans-serif, system-ui, sans-serif;
-      --mono: 'JetBrains Mono', ui-monospace, monospace;
-      --radius: 16px;
-      --msg-good-text: #064e3b;
-      --msg-warn-text: #78350f;
-      --msg-bad-text:  #7f1d1d;
-    }
-
-    [data-theme="dark"] {
       color-scheme: dark;
       --bg: #0e0e10;
       --surface: #161618;
@@ -80,7 +41,8 @@
       --bad-soft: rgba(248, 113, 113, 0.15);
       --msg-good-text: #a7f3d0;
       --msg-warn-text: #fde68a;
-      --msg-bad-text:  #fecaca;
+      --msg-bad-text: #fecaca;
+      /* oklch(L C H) — equal L = equal brightness; C maximised per hue */
       --series-1: oklch(0.74 0.19 25);
       --series-2: oklch(0.78 0.16 58);
       --series-3: oklch(0.82 0.13 110);
@@ -89,6 +51,9 @@
       --series-6: oklch(0.72 0.18 258);
       --series-7: oklch(0.75 0.17 302);
       --series-8: oklch(0.74 0.18 342);
+      --sans: 'Roboto Flex', ui-sans-serif, system-ui, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+      --radius: 16px;
     }
 
     * {
@@ -119,11 +84,6 @@
       inset: 0;
       pointer-events: none;
       z-index: 0;
-      background:
-        radial-gradient(ellipse 85% 50% at 50% -10%, rgba(255, 255, 255, 0.72), transparent 68%);
-    }
-
-    [data-theme="dark"] body::before {
       background:
         radial-gradient(ellipse 85% 48% at 50% -12%, rgba(244, 243, 239, 0.065), transparent 68%);
     }
@@ -228,44 +188,35 @@
     }
 
     .brand-sub {
-      font-size: 11.5px;
-      color: var(--fg-mute);
-      letter-spacing: .04em;
-      text-transform: uppercase;
-      font-weight: 500;
       margin-left: auto;
-    }
-
-    .theme-btn {
-      background: var(--mb-ui-surface);
-      -webkit-backdrop-filter: blur(16px) saturate(1.15);
-      backdrop-filter: blur(16px) saturate(1.15);
-      border: 0;
-      box-shadow: inset 0 0 0 1px var(--mb-ui-edge), inset 0 1px 0 var(--mb-ui-highlight), 0 4px 10px -5px rgba(0, 0, 0, 0.35);
-      border-radius: 10px;
-      width: 34px;
-      height: 34px;
-      display: grid;
-      place-items: center;
-      color: var(--fg-mute);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      margin-top: 0;
+      margin-bottom: 0;
       flex-shrink: 0;
+      position: relative;
+      z-index: 20;
+    }
+
+    .brand-circular-text {
+      font-family: var(--mono);
+      letter-spacing: 0.04em;
+    }
+
+    .brand-circular-text .circular-text__line {
+      inset: 1.55em;
+    }
+
+    .brand-circular-dot {
+      font-family: var(--mono);
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: rgba(244, 243, 239, 0.6);
       line-height: 1;
-      transition: color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
-    }
-
-    .theme-btn:hover {
-      color: var(--fg);
-      box-shadow: inset 0 0 0 1px var(--border-2), inset 0 1px 0 var(--mb-ui-highlight), 0 6px 14px -6px rgba(0, 0, 0, 0.45);
-    }
-
-    .theme-btn:active {
-      transform: scale(0.95);
-    }
-
-    .theme-btn svg {
-      width: 16px;
-      height: 16px;
-      display: block;
     }
 
     .pill {
@@ -416,10 +367,6 @@
     .login-sheet-meter .context-meter__list {
       max-height: 360px;
       background: rgba(0, 0, 0, 0.22);
-    }
-
-    [data-theme="light"] .login-sheet-meter .context-meter__list {
-      background: rgba(244, 243, 238, 0.72);
     }
 
     .login-sheet-meter .context-meter__count {
@@ -1408,39 +1355,13 @@
     <div class="brand">
       <div class="brand-mark"><img src="assets/mba-ba-logo.png" alt="MBA-BA" width="36" height="36" fetchpriority="high"/></div>
       <div class="brand-name">Attendance Dashboard</div>
-      <div class="brand-sub">DSE · MBA · Sem II</div>
-      <button class="theme-btn" id="theme-toggle" onclick="toggleTheme()" title="Toggle light / dark mode" aria-label="Toggle theme"></button>
+      <div class="brand-sub" id="brand-seal-root" aria-label="DSE MBA Sem II"></div>
     </div>
     <main id="main"></main>
   </div>
 
   <script>
-    const LS_THEME = 'att.theme';
-    const ICON_SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>';
-    const ICON_MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.3A8.2 8.2 0 1 1 9.7 3.8a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>';
-    function applyTheme(dark) {
-      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-      const btn = document.getElementById('theme-toggle');
-      if (btn) btn.innerHTML = dark ? ICON_SUN : ICON_MOON;
-    }
-    function currentTheme() {
-      return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-    }
-    function toggleTheme() {
-      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-      const next = !isDark;
-      try { localStorage.setItem(LS_THEME, next ? 'dark' : 'light'); } catch { }
-      applyTheme(next);
-      if (typeof STATE !== 'undefined' && STATE.view === 'dashboard') render();
-    }
-    // Init: respect saved preference, then system preference, default light
-    (function () {
-      const saved = localStorage.getItem(LS_THEME);
-      if (saved) { applyTheme(saved === 'dark'); return; }
-      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      applyTheme(prefersDark);
-    })();
-    window.toggleTheme = toggleTheme;
+    function currentTheme() { return 'dark'; }
 
     // To add more subjects, append entries to this array.
     // Each entry needs: id (unique key), code, short (tab label), name, prof, sheetId, tab (sheet tab name), color.
@@ -1569,7 +1490,14 @@
       activeSuggest: -1,
       error_login: null,
       chartView: 'trend',
+      holoPreset: null,
     };
+    const HOLO_PRESETS = ['bursts', 'stars', 'shards', 'cosmos', 'rainbow', 'swirl', 'glitter', 'gold'];
+    function pickRandomHoloPreset(prev) {
+      const pool = prev ? HOLO_PRESETS.filter(p => p !== prev) : HOLO_PRESETS;
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+    STATE.holoPreset = pickRandomHoloPreset(null);
     if (STATE.studentRoll) {
       STATE.view = 'dashboard';
       try { localStorage.setItem(LS_LAST_ROLL, STATE.studentRoll); } catch {}
@@ -1920,6 +1848,7 @@
           enrolledCount,
           lowSubjects,
           chartView: STATE.chartView,
+          holoPreset: STATE.holoPreset,
           theme,
           threshold: THRESHOLD,
         },
@@ -2073,6 +2002,7 @@
     function openStudent(roll) {
       STATE.studentRoll = roll;
       STATE.view = 'dashboard';
+      STATE.holoPreset = pickRandomHoloPreset(STATE.holoPreset);
       STATE.error_login = null;
       STATE.activeSuggest = -1;
       try { localStorage.setItem(LS_LAST_ROLL, roll); } catch { }
@@ -2126,6 +2056,7 @@ window.fetchSubject = fetchSubject;
 
     // Flush React mounts as soon as the deferred bundle is ready
     window.addEventListener('magic-bento-ready', () => {
+      if (window.CircularTextUI) window.CircularTextUI.mount(document.getElementById('brand-seal-root'));
       _doRender();
     });
 
