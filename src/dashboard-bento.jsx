@@ -15,6 +15,7 @@ import {
 } from '@hugeicons/core-free-icons';
 
 import MagicBento from './MagicBento.jsx';
+import ReflectiveCard from './ReflectiveCard.jsx';
 import CountUp from './CountUp.jsx';
 import './dashboard-bento.css';
 
@@ -477,44 +478,66 @@ function DashboardBento({ data, callbacks }) {
       id: 'hero',
       colSpan: 1,
       content: (
-        <div className="mb-hero">
-          <div className="mb-hero-top">
-            <div>
-              <div className="mb-hero-name">{name}</div>
-              <div className="mb-hero-roll">
-                {roll} · Across {enrolledCount} subject{enrolledCount === 1 ? '' : 's'}
+        <ReflectiveCard
+          theme={theme}
+          webcam={false}
+          tint={isDark ? '#e8e7e2' : '#ffffff'}
+          metalness={isDark ? 0.92 : 0.85}
+          roughness={isDark ? 0.34 : 0.32}
+          blurStrength={6}
+          grayscale={1}
+          warp={0.55}
+          warpScale={1}
+          shine={isDark ? 0.95 : 0.9}
+          bevel={2.5}
+          glare={isDark ? 0.48 : 0.42}
+          enableTilt={true}
+          tiltStrength={6}
+          intro={false}
+          width="100%"
+          height="100%"
+          radius={16}
+          className={`mb-hero-reflective is-${cls}`}
+        >
+          <div className="mb-hero">
+            <div className="mb-hero-top">
+              <div>
+                <div className="mb-hero-name">{name}</div>
+                <div className="mb-hero-roll">
+                  {roll} · Across {enrolledCount} subject{enrolledCount === 1 ? '' : 's'}
+                </div>
+              </div>
+              <span className={`hero-badge is-${cls}`}>{statusLabel(cls)}</span>
+            </div>
+
+            <div className={`hero-pct hero-state-${cls}`}>
+              <span className="hero-pct-v" style={{ color: `var(--${cls})` }}>
+                <CountUp to={combined.pct} from={0} duration={700} decimals={1} />
+                <small>%</small>
+              </span>
+            </div>
+
+            <div className="hero-frac">
+              <b style={{ color: 'var(--mb-ink)' }}>{combined.present}</b> attended of{' '}
+              <b style={{ color: 'var(--mb-ink)' }}>{combined.total}</b> total lectures
+            </div>
+
+            <div className="hero-bar">
+              <div className={`hero-bar-track is-${cls}`}>
+                <div
+                  className="hero-bar-fill"
+                  style={{ transform: `scaleX(${Math.min(1, combined.pct / 100)})` }}
+                />
+                <div className="hero-bar-threshold" style={{ left: `${threshold}%` }} />
+              </div>
+              <div className="hero-bar-bottom">
+                <span>0%</span>
+                <span>{threshold}% threshold</span>
+                <span>100%</span>
               </div>
             </div>
-            <span className={`hero-badge is-${cls}`}>{statusLabel(cls)}</span>
           </div>
-
-          <div className={`hero-pct hero-state-${cls}`}>
-            <span className="hero-pct-v" style={{ color: `var(--${cls})` }}>
-              <CountUp to={combined.pct} from={0} duration={700} decimals={1} />
-              <small>%</small>
-            </span>
-          </div>
-
-          <div className="hero-frac">
-            <b style={{ color: 'var(--mb-ink)' }}>{combined.present}</b> attended of{' '}
-            <b style={{ color: 'var(--mb-ink)' }}>{combined.total}</b> total lectures
-          </div>
-
-          <div className="hero-bar">
-            <div className={`hero-bar-track is-${cls}`}>
-              <div
-                className="hero-bar-fill"
-                style={{ transform: `scaleX(${Math.min(1, combined.pct / 100)})` }}
-              />
-              <div className="hero-bar-threshold" style={{ left: `${threshold}%` }} />
-            </div>
-            <div className="hero-bar-bottom">
-              <span>0%</span>
-              <span>{threshold}% threshold</span>
-              <span>100%</span>
-            </div>
-          </div>
-        </div>
+        </ReflectiveCard>
       )
     },
     {

@@ -40,6 +40,10 @@
   .dash-bento .magic-bento__content {
     padding: 16px;
   }
+
+  .dash-bento > .magic-bento__cell:nth-child(1) .mb-hero-reflective .reflective-card__content {
+    padding: 16px;
+  }
 }
 
 /* Tablet / short-viewport layout: balanced 2-column scrollable grid */
@@ -183,6 +187,10 @@
   .dash-bento .magic-bento__content {
     padding: 14px 16px;
     overflow: hidden;
+  }
+
+  .dash-bento > .magic-bento__cell:nth-child(1) .mb-hero-reflective .reflective-card__content {
+    padding: 14px 16px;
   }
 
   /* Slimmer alert banner in framed mode */
@@ -394,6 +402,10 @@
     padding: 10px 13px;
   }
 
+  .dash-bento > .magic-bento__cell:nth-child(1) .mb-hero-reflective .reflective-card__content {
+    padding: 10px 13px;
+  }
+
   .dash-bento.has-alert > .magic-bento__cell:nth-child(5) .magic-bento__content {
     padding: 6px 12px;
   }
@@ -547,31 +559,91 @@
   font-family: var(--mono);
 }
 
-/* Hero status accent bar anchored inside MagicBento card */
-.dash-bento > .magic-bento__cell:nth-child(1) .magic-bento__card::before {
+/* Hero cell: seamless single-card frame powered by ReflectiveCard */
+.dash-bento > .magic-bento__cell:nth-child(1) {
+  z-index: 6;
+}
+
+.dash-bento > .magic-bento__cell:nth-child(1) .magic-bento__card {
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  overflow: visible;
+}
+
+.dash-bento > .magic-bento__cell:nth-child(1) .magic-bento__rim,
+.dash-bento > .magic-bento__cell:nth-child(1) .magic-bento__border,
+.dash-bento > .magic-bento__cell:nth-child(1) .magic-bento__light {
+  display: none;
+}
+
+.dash-bento > .magic-bento__cell:nth-child(1) .magic-bento__content {
+  padding: 0;
+  overflow: visible;
+}
+
+.mb-hero-reflective {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.mb-hero-reflective .reflective-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.mb-hero-reflective .reflective-card__body::before {
   content: '';
   position: absolute;
   left: 0;
   top: 0;
   bottom: 0;
   width: 4px;
-  z-index: 5;
+  z-index: 3;
   background: var(--accent);
+  pointer-events: none;
 }
 
-.dash-bento.hero-good > .magic-bento__cell:nth-child(1) .magic-bento__card::before {
+.mb-hero-reflective.is-good .reflective-card__body::before {
   background: var(--good);
 }
 
-.dash-bento.hero-warn > .magic-bento__cell:nth-child(1) .magic-bento__card::before {
+.mb-hero-reflective.is-warn .reflective-card__body::before {
   background: var(--warn);
 }
 
-.dash-bento.hero-bad > .magic-bento__cell:nth-child(1) .magic-bento__card::before {
+.mb-hero-reflective.is-bad .reflective-card__body::before {
   background: var(--bad);
 }
 
-/* Hero content inside MagicBento */
+.mb-hero-reflective .reflective-card__content {
+  flex: 1;
+  padding: 18px 20px;
+}
+
+.mb-hero-reflective .mb-hero-roll,
+.mb-hero-reflective .hero-frac,
+.mb-hero-reflective .hero-bar-bottom {
+  color: color-mix(in srgb, var(--rc-ink) 74%, transparent);
+}
+
+.mb-hero-reflective .hero-bar-track {
+  background: color-mix(in srgb, var(--rc-ink) 16%, transparent);
+}
+
+.mb-hero-reflective .hero-badge {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Hero content inside ReflectiveCard */
 .mb-hero {
   display: flex;
   flex-direction: column;
