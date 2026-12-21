@@ -85,18 +85,21 @@ function LookupSpecularButton({ disabled, onClick }) {
       size="md"
       radius={10}
       tint={isDark ? '#f4f3ef' : '#161614'}
-      tintOpacity={isDark ? 0.94 : 0.95}
-      textColor={isDark ? '#111112' : '#f4f3ef'}
-      lineColor="#ffffff"
-      baseColor={isDark ? '#a1a19b' : '#52524e'}
-      intensity={isDark ? 0.95 : 0.85}
-      idleIntensity={isDark ? 0.35 : 0.35}
-      shineSize={12}
-      shineFade={36}
-      thickness={1.2}
-      glow={isDark ? 0.7 : 0.45}
+      tintOpacity={isDark ? 0.08 : 0.055}
+      blur={14}
+      textColor={isDark ? '#f4f3ef' : '#161614'}
+      lineColor={isDark ? '#f4f3ef' : '#161614'}
+      baseColor={isDark ? '#4a4a50' : '#c8c5bc'}
+      intensity={isDark ? 1 : 0.72}
+      idleIntensity={isDark ? 0.42 : 0.34}
+      shineSize={14}
+      shineFade={38}
+      thickness={1.25}
+      glow={isDark ? 0.85 : 0.38}
       followMouse
       proximity={240}
+      autoAnimate={!disabled}
+      speed={0.32}
       disabled={disabled}
       onClick={onClick}
       className="lookup-specular-btn"
@@ -116,20 +119,21 @@ function NavSpecularButton({ kind, onClick }) {
   return (
     <SpecularButton
       size="sm"
-      radius={9}
-      tint={isDark ? '#ffffff' : '#161614'}
-      tintOpacity={isDark ? 0.04 : 0.03}
-      textColor={isDark ? '#e6e5e0' : '#161614'}
+      radius={10}
+      tint={isDark ? '#f4f3ef' : '#161614'}
+      tintOpacity={isDark ? 0.055 : 0.038}
+      blur={14}
+      textColor={isDark ? '#f4f3ef' : '#161614'}
       lineColor={isDark ? '#f4f3ef' : '#161614'}
-      baseColor={isDark ? '#3a3a3f' : '#d6d3cb'}
-      intensity={isDark ? 0.75 : 0.55}
-      idleIntensity={isDark ? 0.25 : 0.2}
-      shineSize={10}
-      shineFade={34}
-      thickness={1.1}
-      glow={isDark ? 0.55 : 0.28}
+      baseColor={isDark ? '#424248' : '#cfccc4'}
+      intensity={isDark ? 0.9 : 0.65}
+      idleIntensity={isDark ? 0.36 : 0.28}
+      shineSize={12}
+      shineFade={36}
+      thickness={1.15}
+      glow={isDark ? 0.7 : 0.32}
       followMouse
-      proximity={180}
+      proximity={200}
       onClick={onClick}
       className="nav-specular-btn"
       type="button"
@@ -204,7 +208,7 @@ function SheetStatusMeter({ subjects, onRetry }) {
       segments={Math.min(96, totalCount * 7)}
       defaultOpen={false}
       showRemaining={true}
-      surfaceColor={isDark ? '#161618' : '#ffffff'}
+      surfaceColor={isDark ? 'rgba(22, 22, 25, 0.72)' : 'rgba(255, 255, 255, 0.78)'}
       color={isDark ? '#f4f3ef' : '#161614'}
       duration={360}
       width={720}
@@ -229,26 +233,28 @@ function SheetStatusMeter({ subjects, onRetry }) {
   );
 }
 
-function ThemedLightRays() {
+function ThemedLightRays({ mode = 'login' }) {
   const theme = usePageTheme();
   const isDark = theme === 'dark';
+  const isDash = mode === 'dashboard';
 
   return (
     <LightRays
       raysOrigin="top-center"
       raysColor={isDark ? '#f4f3ef' : '#c9c4ba'}
-      raysSpeed={0.9}
-      lightSpread={0.55}
+      raysSpeed={isDash ? 0.6 : 0.9}
+      lightSpread={isDash ? 0.75 : 0.55}
       rayLength={3}
-      raySharpness={0.42}
-      glow={isDark ? 0.68 : 0.5}
+      raySharpness={isDash ? 0.28 : 0.42}
+      glow={isDark ? (isDash ? 0.45 : 0.68) : (isDash ? 0.32 : 0.5)}
       haze={0.28}
       atmosphere={isDark ? 0.45 : 0.15}
-      intensity={isDark ? 1.15 : 1.45}
+      intensity={isDark ? (isDash ? 0.9 : 1.15) : (isDash ? 1.1 : 1.45)}
       followMouse
-      mouseInfluence={0.12}
+      mouseInfluence={isDash ? 0.08 : 0.12}
+      cursorShadow={!isDash}
       lightMode={!isDark}
-      opacity={isDark ? 0.88 : 0.46}
+      opacity={isDark ? (isDash ? 0.48 : 0.88) : (isDash ? 0.28 : 0.46)}
       intro
     />
   );
@@ -305,7 +311,8 @@ window.TechTextTitle = {
 };
 
 window.LightRaysBG = {
-  mount: container => renderInto('rays', container, <ThemedLightRays />),
+  mount: (container, mode = 'login') =>
+    renderInto('rays', container, <ThemedLightRays mode={mode} />),
   unmount: () => clearSlot('rays')
 };
 

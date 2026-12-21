@@ -22,10 +22,10 @@
       --bg: #f2f1ec;
       --surface: #ffffff;
       --surface-2: #eae8e1;
-      --mb-ui-surface: linear-gradient(180deg, #ffffff 0%, #faf9f6 100%);
+      --mb-ui-surface: linear-gradient(180deg, rgba(255, 255, 255, 0.82) 0%, rgba(250, 249, 246, 0.74) 100%);
       --mb-ui-edge: rgba(22, 22, 20, 0.09);
-      --mb-ui-highlight: rgba(255, 255, 255, 1);
-      --mb-ui-shadow: 0 18px 40px -28px rgba(22, 22, 20, 0.22), 0 4px 14px -10px rgba(22, 22, 20, 0.12);
+      --mb-ui-highlight: rgba(255, 255, 255, 0.95);
+      --mb-ui-shadow: 0 18px 40px -28px rgba(22, 22, 20, 0.2), 0 4px 14px -10px rgba(22, 22, 20, 0.1);
       --border: rgba(22, 22, 20, 0.09);
       --border-2: rgba(22, 22, 20, 0.16);
       --fg: #161614;
@@ -61,10 +61,10 @@
       --bg: #0e0e10;
       --surface: #161618;
       --surface-2: rgba(255, 255, 255, 0.045);
-      --mb-ui-surface: linear-gradient(180deg, #19191b 0%, #121214 100%);
-      --mb-ui-edge: rgba(244, 243, 239, 0.08);
-      --mb-ui-highlight: rgba(255, 255, 255, 0.055);
-      --mb-ui-shadow: 0 20px 44px -26px rgba(0, 0, 0, 0.9), 0 6px 16px -10px rgba(0, 0, 0, 0.65);
+      --mb-ui-surface: linear-gradient(180deg, rgba(26, 26, 29, 0.72) 0%, rgba(16, 16, 19, 0.78) 100%);
+      --mb-ui-edge: rgba(244, 243, 239, 0.09);
+      --mb-ui-highlight: rgba(255, 255, 255, 0.08);
+      --mb-ui-shadow: 0 20px 44px -26px rgba(0, 0, 0, 0.88), 0 6px 16px -10px rgba(0, 0, 0, 0.62);
       --border: rgba(244, 243, 239, 0.09);
       --border-2: rgba(244, 243, 239, 0.16);
       --fg: #f4f3ef;
@@ -153,8 +153,8 @@
       pointer-events: none;
     }
 
-    body.is-login-view::before {
-      opacity: 0;
+    body::before {
+      display: none;
     }
 
     .wrap {
@@ -238,6 +238,8 @@
 
     .theme-btn {
       background: var(--mb-ui-surface);
+      -webkit-backdrop-filter: blur(16px) saturate(1.15);
+      backdrop-filter: blur(16px) saturate(1.15);
       border: 0;
       box-shadow: inset 0 0 0 1px var(--mb-ui-edge), inset 0 1px 0 var(--mb-ui-highlight), 0 4px 10px -5px rgba(0, 0, 0, 0.35);
       border-radius: 10px;
@@ -402,8 +404,22 @@
       justify-content: flex-start;
     }
 
+    .login-sheet-meter .context-meter__panel {
+      -webkit-backdrop-filter: blur(18px) saturate(1.15);
+      backdrop-filter: blur(18px) saturate(1.15);
+      box-shadow:
+        var(--mb-ui-shadow),
+        inset 0 0 0 1px var(--mb-ui-edge),
+        inset 0 1px 0 var(--mb-ui-highlight);
+    }
+
     .login-sheet-meter .context-meter__list {
       max-height: 360px;
+      background: rgba(0, 0, 0, 0.22);
+    }
+
+    [data-theme="light"] .login-sheet-meter .context-meter__list {
+      background: rgba(244, 243, 238, 0.72);
     }
 
     .login-sheet-meter .context-meter__count {
@@ -450,6 +466,8 @@
 
     .lookup {
       background: var(--mb-ui-surface);
+      -webkit-backdrop-filter: blur(18px) saturate(1.15);
+      backdrop-filter: blur(18px) saturate(1.15);
       border: 0;
       box-shadow: var(--mb-ui-shadow), inset 0 0 0 1px var(--mb-ui-edge), inset 0 1px 0 var(--mb-ui-highlight);
       border-radius: var(--radius);
@@ -509,6 +527,11 @@
       font-size: 14.5px !important;
       font-weight: 600 !important;
       white-space: nowrap;
+      box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+    }
+
+    .lookup-specular-btn:disabled {
+      opacity: 0.62 !important;
     }
 
     .lookup-btn {
@@ -555,7 +578,9 @@
       top: calc(100% + 6px);
       left: 0;
       right: 0;
-      background: var(--surface);
+      background: var(--mb-ui-surface);
+      -webkit-backdrop-filter: blur(20px) saturate(1.2);
+      backdrop-filter: blur(20px) saturate(1.2);
       border: 1px solid var(--border);
       border-radius: 12px;
       box-shadow: var(--mb-ui-shadow);
@@ -1727,10 +1752,12 @@
       const main = document.getElementById('main');
       const wrap = document.querySelector('.wrap');
       if (STATE.view === 'dashboard' && STATE.studentRoll) {
-        if (window.LightRaysBG) window.LightRaysBG.unmount();
         if (window.TechTextTitle) window.TechTextTitle.unmount();
         if (window.SheetStatusUI) window.SheetStatusUI.unmount();
         if (window.SpecularButtonUI) window.SpecularButtonUI.unmountLookup();
+        if (window.LightRaysBG) {
+          window.LightRaysBG.mount(document.getElementById('light-rays-root'), 'dashboard');
+        }
         document.body.classList.remove('is-login-view');
         if (wrap) {
           wrap.classList.add('is-dashboard');
@@ -1757,7 +1784,7 @@
         document.body.classList.remove('is-dash-frame');
         document.body.classList.add('is-login-view');
         if (window.LightRaysBG) {
-          window.LightRaysBG.mount(document.getElementById('light-rays-root'));
+          window.LightRaysBG.mount(document.getElementById('light-rays-root'), 'login');
         }
         if (!document.getElementById('login-tech-title')) {
           main.innerHTML = renderLogin();

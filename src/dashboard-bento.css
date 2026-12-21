@@ -4,9 +4,12 @@
   grid-auto-rows: auto !important;
 }
 
-.dash-bento .magic-bento__card {
+.dash-bento .magic-bento__card,
+.state-bento .magic-bento__card {
   user-select: text;
   -webkit-user-select: text;
+  -webkit-backdrop-filter: blur(18px) saturate(1.15);
+  backdrop-filter: blur(18px) saturate(1.15);
 }
 
 .dash-bento .magic-bento__content {
