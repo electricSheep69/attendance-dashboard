@@ -192,11 +192,11 @@
     .brand-mark {
       width: 36px;
       height: 36px;
-      background: #ffffff;
+      background: #0e0e10;
       border-radius: 10px;
       display: grid;
       place-items: center;
-      box-shadow: inset 0 0 0 1px var(--mb-ui-edge), 0 6px 16px -8px rgba(0, 0, 0, 0.45);
+      box-shadow: inset 0 0 0 1px rgba(244, 243, 239, 0.14), 0 6px 16px -8px rgba(0, 0, 0, 0.55);
       overflow: hidden;
       flex-shrink: 0;
     }
@@ -206,6 +206,8 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      filter: invert(1);
+      mix-blend-mode: screen;
     }
 
     .brand-name {
