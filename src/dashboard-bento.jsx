@@ -124,9 +124,8 @@ function SubjectRow({ entry, threshold, onRetry }) {
           </div>
           <button
             type="button"
-            className="back-btn"
+            className="back-btn mb-retry-btn"
             onClick={() => onRetry?.(config.id)}
-            style={{ fontSize: 11, textDecoration: 'underline', padding: '4px 0' }}
           >
             retry
           </button>

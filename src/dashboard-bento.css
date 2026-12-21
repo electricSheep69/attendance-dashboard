@@ -44,6 +44,56 @@
   .dash-bento > .magic-bento__cell:nth-child(1) .mb-hero-holo .holo-card__content {
     padding: 16px;
   }
+
+  .dash-bento .hm-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+
+  .dash-bento .chart-svg {
+    min-height: 185px;
+  }
+}
+
+@media (max-width: 640px) {
+  .dash-bento .hero-pct-v {
+    font-size: 46px;
+  }
+
+  .dash-bento .hero-pct-v small {
+    font-size: 20px;
+  }
+
+  .dash-bento .subj-row-meta {
+    min-width: 0;
+  }
+
+  .dash-bento .subj-row-sub {
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .dash-bento .vt-btn {
+    min-height: 36px;
+    padding: 6px 13px;
+    font-size: 12.5px;
+  }
+
+  .dash-bento .chart-legend {
+    gap: 6px 10px;
+  }
+
+  .dash-bento .chart-legend-item {
+    padding: 3px 4px;
+    font-size: 11.5px;
+  }
+
+  .dash-bento .mb-retry-btn {
+    min-height: 36px;
+    padding: 6px 12px;
+    font-size: 12px;
+  }
 }
 
 /* Tablet / short-viewport layout: balanced 2-column scrollable grid */
@@ -93,8 +143,8 @@
   }
 }
 
-/* Desktop framed non-scrolling bento viewport (1024px+ wide, 620px+ tall) */
-@media (min-width: 1024px) and (min-height: 620px) {
+/* Desktop framed non-scrolling bento viewport (1120px+ wide, 620px+ tall) */
+@media (min-width: 1120px) and (min-height: 620px) {
   html.is-dash-frame,
   body.is-dash-frame {
     height: 100vh;
@@ -106,7 +156,11 @@
     max-width: 1580px !important;
     height: 100vh;
     height: 100dvh;
-    padding: 14px 24px 16px !important;
+    padding:
+      max(14px, env(safe-area-inset-top))
+      max(24px, env(safe-area-inset-right))
+      max(16px, env(safe-area-inset-bottom))
+      max(24px, env(safe-area-inset-left)) !important;
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -370,9 +424,13 @@
 }
 
 /* Extra-compact tuning for shorter laptop screens (e.g. 1280x720 / 633px viewport) */
-@media (min-width: 1024px) and (min-height: 620px) and (max-height: 740px) {
+@media (min-width: 1120px) and (min-height: 620px) and (max-height: 740px) {
   .wrap.is-dashboard {
-    padding: 8px 18px 10px !important;
+    padding:
+      max(8px, env(safe-area-inset-top))
+      max(18px, env(safe-area-inset-right))
+      max(10px, env(safe-area-inset-bottom))
+      max(18px, env(safe-area-inset-left)) !important;
   }
 
   .wrap.is-dashboard .brand {
@@ -626,16 +684,20 @@
 .mb-hero-holo .mb-hero-roll,
 .mb-hero-holo .hero-frac,
 .mb-hero-holo .hero-bar-bottom {
+  color: rgba(244, 243, 239, 0.78);
   color: color-mix(in srgb, var(--mb-ink) 78%, transparent);
 }
 
 .mb-hero-holo .hero-bar-track {
+  background: rgba(244, 243, 239, 0.18);
   background: color-mix(in srgb, var(--mb-ink) 18%, transparent);
 }
 
 .mb-hero-holo .hero-badge {
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* Hero content inside HoloCard */
@@ -825,9 +887,21 @@
   transition: background-color 160ms ease, box-shadow 160ms ease;
 }
 
-.dash-bento .subj-row:hover {
-  background: rgba(var(--mb-glow-rgb), 0.05);
-  box-shadow: inset 0 0 0 1px rgba(var(--mb-glow-rgb), 0.22);
+@media (hover: hover) and (pointer: fine) {
+  .dash-bento .subj-row:hover {
+    background: rgba(var(--mb-glow-rgb), 0.05);
+    box-shadow: inset 0 0 0 1px rgba(var(--mb-glow-rgb), 0.22);
+  }
+}
+
+.dash-bento .subj-row:active {
+  background: rgba(var(--mb-glow-rgb), 0.04);
+}
+
+.dash-bento .mb-retry-btn {
+  font-size: 11px;
+  text-decoration: underline;
+  padding: 4px 6px;
 }
 
 .dash-bento .subj-row-name {
@@ -875,11 +949,25 @@
   padding: 4px 10px;
   border-radius: 6px;
   color: var(--mb-muted);
-  transition: color 150ms ease, background-color 150ms ease;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 150ms ease, background-color 150ms ease, transform 120ms ease;
 }
 
-.dash-bento .vt-btn:hover {
-  color: var(--mb-ink);
+.dash-bento .vt-btn:active {
+  transform: scale(0.96);
+}
+
+.dash-bento .vt-btn:focus-visible,
+.dash-bento .mb-retry-btn:focus-visible {
+  outline: 2px solid rgba(244, 243, 239, 0.55);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dash-bento .vt-btn:hover {
+    color: var(--mb-ink);
+  }
 }
 
 .dash-bento .vt-btn.is-active {

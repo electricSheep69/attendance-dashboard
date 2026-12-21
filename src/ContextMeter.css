@@ -1,5 +1,7 @@
 .context-meter {
+  --cm-muted: rgba(244, 243, 239, 0.64);
   --cm-muted: color-mix(in srgb, var(--cm-ink) 64%, transparent);
+  --cm-empty: rgba(244, 243, 239, 0.14);
   --cm-empty: color-mix(in srgb, var(--cm-ink) 14%, transparent);
   --cm-alert: light-dark(#ba3538, #ff8888);
   --cm-inner: max(4px, calc(var(--cm-radius) - 6px));
@@ -153,9 +155,11 @@
   }
 }
 .context-meter__row[data-active] {
+  background: rgba(244, 243, 239, 0.07);
   background: color-mix(in srgb, var(--cm-ink) 7%, transparent);
 }
 .context-meter__row:focus-visible {
+  outline: 2px solid rgba(244, 243, 239, 0.4);
   outline: 2px solid color-mix(in srgb, currentColor 40%, transparent);
   outline-offset: 1px;
 }
@@ -208,4 +212,19 @@
   font-size: 12px;
   line-height: 16px;
   color: var(--cm-muted);
+}
+
+@media (max-width: 640px) {
+  .context-meter__row {
+    min-height: 44px;
+    height: auto;
+    padding: 8px 10px;
+  }
+}
+
+@container (max-width: 420px) {
+  .context-meter__bar,
+  .context-meter__meta {
+    display: none;
+  }
 }

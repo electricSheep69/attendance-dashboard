@@ -3,7 +3,8 @@
 
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#0e0e10" />
   <title>Attendance · DSE</title>
   <meta name="description" content="Check your attendance across all subjects — DSE MBA Business Analytics, Sem II. View per-subject breakdown, monthly trends, and threshold status." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -88,10 +89,11 @@
         radial-gradient(ellipse 85% 48% at 50% -12%, rgba(244, 243, 239, 0.065), transparent 68%);
     }
 
-    button {
-      font: inherit;
-      color: inherit;
-      cursor: pointer;
+    button,
+    a,
+    [role="button"] {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
     }
 
     input {
@@ -130,7 +132,11 @@
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
-      padding: 24px 20px 48px;
+      padding:
+        max(24px, env(safe-area-inset-top))
+        max(20px, env(safe-area-inset-right))
+        max(48px, env(safe-area-inset-bottom))
+        max(20px, env(safe-area-inset-left));
     }
 
     .wrap.is-login #main {
@@ -141,18 +147,38 @@
       padding-bottom: 6vh;
     }
 
+    /* Short / landscape phone viewports: anchor from top so nothing clips */
+    @media (max-height: 560px) {
+      .wrap.is-login #main {
+        justify-content: flex-start;
+        padding-top: 8px;
+        padding-bottom: 24px;
+      }
+    }
+
     @media (max-width: 480px) {
       .wrap {
-        padding: 18px 14px 56px;
+        padding:
+          max(14px, env(safe-area-inset-top))
+          max(14px, env(safe-area-inset-right))
+          max(44px, env(safe-area-inset-bottom))
+          max(14px, env(safe-area-inset-left));
       }
 
-      /* Brand bar: hide the sub-label so name + toggle have room to breathe */
+      .brand {
+        padding-bottom: 14px;
+      }
+
       .brand-sub {
-        display: none;
+        width: 48px;
+        height: 48px;
+        transform: scale(0.86);
+        transform-origin: right center;
       }
 
       .brand-name {
         flex: 1;
+        font-size: 13.5px;
       }
     }
 
@@ -185,6 +211,10 @@
     .brand-name {
       font-size: 14px;
       font-weight: 600;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .brand-sub {
@@ -311,9 +341,16 @@
       .login-title-tech {
         width: 100%;
         margin-left: 0;
-        height: 82px;
+        height: 78px;
         font-size: 28px;
-        line-height: 82px;
+        line-height: 78px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .login-title-tech {
+        height: 64px;
+        line-height: 64px;
       }
     }
 
@@ -394,8 +431,10 @@
       transition: box-shadow 160ms ease;
     }
 
-    .subj-chip:hover {
-      box-shadow: inset 0 0 0 1px var(--border-2), inset 0 1px 0 var(--mb-ui-highlight), 0 8px 18px -12px rgba(0, 0, 0, 0.4);
+    @media (hover: hover) and (pointer: fine) {
+      .subj-chip:hover {
+        box-shadow: inset 0 0 0 1px var(--border-2), inset 0 1px 0 var(--mb-ui-highlight), 0 8px 18px -12px rgba(0, 0, 0, 0.4);
+      }
     }
 
     .subj-chip-dot {
@@ -509,6 +548,10 @@
     }
 
     @media (max-width: 460px) {
+      .lookup {
+        padding: 18px 16px;
+      }
+
       .lookup-row {
         flex-direction: column;
       }
@@ -517,6 +560,13 @@
       .lookup-specular-btn,
       .lookup-btn {
         width: 100%;
+      }
+    }
+
+    @media (max-width: 640px) {
+      /* Prevent iOS Safari auto-zoom when focusing inputs */
+      .lookup-input {
+        font-size: 16px;
       }
     }
 
@@ -531,18 +581,29 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       box-shadow: var(--mb-ui-shadow);
-      z-index: 10;
-      max-height: 320px;
+      z-index: 30;
+      max-height: min(320px, 44dvh);
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
     }
 
     .suggest-item {
-      padding: 10px 16px;
+      padding: 12px 16px;
+      min-height: 48px;
       cursor: pointer;
       display: flex;
+      align-items: center;
       justify-content: space-between;
       gap: 12px;
       border-bottom: 1px solid var(--border);
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 120ms ease;
+    }
+
+    .suggest-item:active {
+      background: var(--accent-soft);
     }
 
     .suggest-item:last-child {
@@ -605,6 +666,13 @@
       color: var(--fg);
     }
 
+    .back-btn:focus-visible,
+    .vt-btn:focus-visible,
+    .suggest-item:focus-visible {
+      outline: 2px solid rgba(244, 243, 239, 0.55);
+      outline-offset: 2px;
+    }
+
     .top-meta {
       display: inline-flex;
       align-items: center;
@@ -612,6 +680,32 @@
       font-size: 11.5px;
       color: var(--fg-dim);
       font-family: var(--mono);
+    }
+
+    @media (max-width: 640px) {
+      .top-row {
+        gap: 8px;
+        margin-bottom: 12px;
+        flex-wrap: nowrap;
+      }
+
+      .top-meta {
+        gap: 8px;
+        font-size: 11px;
+        min-width: 0;
+      }
+
+      .nav-specular-btn {
+        min-height: 38px;
+        padding: 0 13px !important;
+        font-size: 12.5px !important;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .top-meta > span:first-child {
+        display: none;
+      }
     }
 
     .nav-btn-slot {
@@ -1269,7 +1363,11 @@
     @media (min-width: 768px) {
       .wrap.is-dashboard {
         max-width: 1400px;
-        padding: 24px 36px 64px;
+        padding:
+          max(24px, env(safe-area-inset-top))
+          max(36px, env(safe-area-inset-right))
+          max(64px, env(safe-area-inset-bottom))
+          max(36px, env(safe-area-inset-left));
       }
     }
 
@@ -1895,7 +1993,7 @@
     <div class="lookup">
       <label class="lookup-lbl" for="roll-input">Your roll number</label>
       <div class="lookup-row">
-        <input id="roll-input" class="lookup-input" autocomplete="off" spellcheck="false"
+        <input id="roll-input" class="lookup-input" autocomplete="off" autocorrect="off" autocapitalize="characters" enterkeyhint="go" spellcheck="false"
                placeholder="e.g. 25COMM1141 or just 1141"
                value="${escapeHtml(STATE.query)}"/>
         <span class="lookup-btn-slot" id="lookup-btn-slot">
@@ -1911,10 +2009,12 @@
     function wireLogin() {
       const input = document.getElementById('roll-input');
       if (!input) return;
-      requestAnimationFrame(() => {
-        input.focus({ preventScroll: true });
-        try { input.setSelectionRange(input.value.length, input.value.length); } catch (_) { }
-      });
+      if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        requestAnimationFrame(() => {
+          input.focus({ preventScroll: true });
+          try { input.setSelectionRange(input.value.length, input.value.length); } catch (_) { }
+        });
+      }
 
       input.addEventListener('input', e => {
         STATE.query = e.target.value;
@@ -1969,10 +2069,17 @@
       </div>`).join('');
         row.appendChild(div);
         div.querySelectorAll('.suggest-item').forEach(el => {
+          let opened = false;
+          const choose = () => {
+            if (opened) return;
+            opened = true;
+            openStudent(el.getAttribute('data-roll'));
+          };
           el.addEventListener('mousedown', e => {
             e.preventDefault();
-            openStudent(el.getAttribute('data-roll'));
+            choose();
           });
+          el.addEventListener('click', choose);
         });
       }
 
